@@ -54,8 +54,8 @@ export default function App() {
 
   if (bootError) {
     return (
-      <div className="min-h-screen bg-[#080808] flex items-center justify-center p-6">
-        <div className="max-w-md rounded-xl border border-red-500/30 bg-[#151515] p-6 text-center">
+      <div className="min-h-screen bg-[#05070B] flex items-center justify-center p-6">
+        <div className="max-w-md rounded-xl border border-red-500/30 bg-[#0E131B] p-6 text-center">
           <h1 className="font-display text-2xl font-bold text-white">A3FITNESS</h1>
           <p className="mt-2 text-sm text-red-400">{bootError}</p>
           <button
@@ -64,7 +64,7 @@ export default function App() {
               setBootError('');
               loadPublic();
             }}
-            className="mt-4 rounded-lg bg-[#B7F536] px-4 py-2 text-xs font-semibold text-[#080808] cursor-pointer"
+            className="mt-4 rounded-lg bg-[#7DD3FC] px-4 py-2 text-xs font-semibold text-[#05070B] cursor-pointer"
           >
             Retry Connection
           </button>
@@ -75,10 +75,10 @@ export default function App() {
 
   if (!publicData) {
     return (
-      <div className="min-h-screen bg-[#080808] flex items-center justify-center">
+      <div className="min-h-screen bg-[#05070B] flex items-center justify-center">
         <div className="text-center">
           <p className="font-display text-4xl font-bold tracking-tight text-white">
-            A3<span className="text-[#B7F536]">FITNESS</span>
+            A3<span className="text-[#7DD3FC]">FITNESS</span>
           </p>
           <p className="mt-2 text-xs text-[#888]">Loading platform...</p>
         </div>

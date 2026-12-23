@@ -398,7 +398,7 @@ export function MembersView({
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Members</span>
           </button>
-          <div className="h-64 rounded-xl border border-[#242424] bg-[#151515] animate-pulse" />
+          <div className="h-64 rounded-xl border border-[#1F2A3A] bg-[#0E131B] animate-pulse" />
         </div>
       );
     }
@@ -483,33 +483,33 @@ export function MembersView({
         </div>
 
         {/* Profile Header */}
-        <div className="rounded-xl border border-[#242424] bg-[#151515] p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-5">
             <Avatar name={m.fullName} src={m.photoUrl} size="xl" />
             <div>
-              <p className="text-xs text-[#A0A0A0]">
-                <span className="font-mono-num text-[#B7F536]">{m.memberCode}</span> · <StatusText status={m.status} /> · {m.planName}
+              <p className="text-xs text-[#9BA9BC]">
+                <span className="font-mono-num text-[#7DD3FC]">{m.memberCode}</span> · <StatusText status={m.status} /> · {m.planName}
               </p>
               <h1 className="mt-1 font-display text-3xl font-bold text-white">{m.fullName}</h1>
-              <p className="mt-1 text-sm text-[#A0A0A0]">
+              <p className="mt-1 text-sm text-[#9BA9BC]">
                 <span className="font-mono-num text-white">{m.phone}</span>
                 {m.email ? ` · ${m.email}` : ''}
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-6 border-t md:border-t-0 md:border-l border-[#242424] pt-4 md:pt-0 md:pl-6">
+          <div className="grid grid-cols-3 gap-6 border-t md:border-t-0 md:border-l border-[#1F2A3A] pt-4 md:pt-0 md:pl-6">
             <div>
-              <p className="text-xs text-[#A0A0A0]">Total Fee</p>
+              <p className="text-xs text-[#9BA9BC]">Total Fee</p>
               <p className="font-mono-num text-lg font-semibold text-white">{formatINR(m.totalFee)}</p>
             </div>
             <div>
-              <p className="text-xs text-[#A0A0A0]">Paid</p>
-              <p className="font-mono-num text-lg font-semibold text-[#4ade80]">{formatINR(m.amountPaid)}</p>
+              <p className="text-xs text-[#9BA9BC]">Paid</p>
+              <p className="font-mono-num text-lg font-semibold text-[#7DD3FC]">{formatINR(m.amountPaid)}</p>
             </div>
             <div>
-              <p className="text-xs text-[#A0A0A0]">Balance</p>
-              <p className={`font-mono-num text-lg font-semibold ${m.remainingBalance > 0 ? 'text-[#f87171]' : 'text-[#4ade80]'}`}>
+              <p className="text-xs text-[#9BA9BC]">Balance</p>
+              <p className={`font-mono-num text-lg font-semibold ${m.remainingBalance > 0 ? 'text-[#f87171]' : 'text-[#7DD3FC]'}`}>
                 {formatINR(m.remainingBalance)}
               </p>
               <StatusText status={m.paymentSummaryStatus} />
@@ -519,20 +519,20 @@ export function MembersView({
 
         {/* Details Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="rounded-xl border border-[#242424] bg-[#151515] p-5">
+          <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5">
             <h2 className="text-sm font-semibold text-white mb-4">Personal Information</h2>
             <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-              <div><dt className="text-xs text-[#A0A0A0]">Age / Gender</dt><dd className="text-white">{m.age} yrs · {m.gender}</dd></div>
-              <div><dt className="text-xs text-[#A0A0A0]">Height / Weight</dt><dd className="font-mono-num text-white">{m.heightCm} cm · {m.weightKg} kg</dd></div>
-              <div><dt className="text-xs text-[#A0A0A0]">Occupation</dt><dd className="text-white">{m.occupation || '—'}</dd></div>
-              <div><dt className="text-xs text-[#A0A0A0]">Fitness Goal</dt><dd className="text-white">{m.fitnessGoal || '—'}</dd></div>
-              <div><dt className="text-xs text-[#A0A0A0]">Emergency Contact</dt><dd className="text-white">{m.emergencyContact || '—'}</dd></div>
-              <div><dt className="text-xs text-[#A0A0A0]">Assigned Trainer</dt><dd className="text-white">{m.trainerName}</dd></div>
-              <div className="col-span-2"><dt className="text-xs text-[#A0A0A0]">Address</dt><dd className="text-white">{m.address || '—'}</dd></div>
+              <div><dt className="text-xs text-[#9BA9BC]">Age / Gender</dt><dd className="text-white">{m.age} yrs · {m.gender}</dd></div>
+              <div><dt className="text-xs text-[#9BA9BC]">Height / Weight</dt><dd className="font-mono-num text-white">{m.heightCm} cm · {m.weightKg} kg</dd></div>
+              <div><dt className="text-xs text-[#9BA9BC]">Occupation</dt><dd className="text-white">{m.occupation || '—'}</dd></div>
+              <div><dt className="text-xs text-[#9BA9BC]">Fitness Goal</dt><dd className="text-white">{m.fitnessGoal || '—'}</dd></div>
+              <div><dt className="text-xs text-[#9BA9BC]">Emergency Contact</dt><dd className="text-white">{m.emergencyContact || '—'}</dd></div>
+              <div><dt className="text-xs text-[#9BA9BC]">Assigned Trainer</dt><dd className="text-white">{m.trainerName}</dd></div>
+              <div className="col-span-2"><dt className="text-xs text-[#9BA9BC]">Address</dt><dd className="text-white">{m.address || '—'}</dd></div>
               {m.medicalNotes && (
                 <div className="col-span-2">
-                  <dt className="text-xs text-[#A0A0A0]">Medical Notes</dt>
-                  <dd className={/^(none|n\/a|-)$/i.test(m.medicalNotes.trim()) ? 'text-[#A0A0A0]' : 'text-[#fb923c]'}>
+                  <dt className="text-xs text-[#9BA9BC]">Medical Notes</dt>
+                  <dd className={/^(none|n\/a|-)$/i.test(m.medicalNotes.trim()) ? 'text-[#9BA9BC]' : 'text-[#fb923c]'}>
                     {m.medicalNotes}
                   </dd>
                 </div>
@@ -540,33 +540,33 @@ export function MembersView({
             </dl>
           </div>
 
-          <div className="rounded-xl border border-[#242424] bg-[#151515] p-5">
-            <h2 className="text-sm font-semibold text-white mb-4">Membership & Attendance Summary</h2>
+          <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5">
+            <h2 className="text-sm font-semibold text-white mb-4">Membership Summary</h2>
             <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-              <div><dt className="text-xs text-[#A0A0A0]">Registration Date</dt><dd className="font-mono-num text-white">{formatDisplayDate(m.registrationDate)}</dd></div>
-              <div><dt className="text-xs text-[#A0A0A0]">Start Date</dt><dd className="font-mono-num text-white">{formatDisplayDate(m.startDate)}</dd></div>
-              <div><dt className="text-xs text-[#A0A0A0]">Expiry Date</dt><dd className="font-mono-num text-white">{formatDisplayDate(m.expiryDate)}</dd></div>
+              <div><dt className="text-xs text-[#9BA9BC]">Registration Date</dt><dd className="font-mono-num text-white">{formatDisplayDate(m.registrationDate)}</dd></div>
+              <div><dt className="text-xs text-[#9BA9BC]">Start Date</dt><dd className="font-mono-num text-white">{formatDisplayDate(m.startDate)}</dd></div>
+              <div><dt className="text-xs text-[#9BA9BC]">Expiry Date</dt><dd className="font-mono-num text-white">{formatDisplayDate(m.expiryDate)}</dd></div>
               <div>
-                <dt className="text-xs text-[#A0A0A0]">Remaining Days</dt>
-                <dd className={`font-mono-num font-semibold ${m.remainingDays < 0 ? 'text-[#f87171]' : m.remainingDays <= 7 ? 'text-[#fb923c]' : 'text-[#4ade80]'}`}>
+                <dt className="text-xs text-[#9BA9BC]">Remaining Days</dt>
+                <dd className={`font-mono-num font-semibold ${m.remainingDays < 0 ? 'text-[#f87171]' : m.remainingDays <= 7 ? 'text-[#fb923c]' : 'text-[#7DD3FC]'}`}>
                   {m.remainingDays < 0 ? `Expired ${Math.abs(m.remainingDays)}d ago` : `${m.remainingDays} days`}
                 </dd>
               </div>
-              <div><dt className="text-xs text-[#A0A0A0]">Attendance Rate</dt><dd className="font-mono-num text-white">{profile.attendanceStats.percentage}% ({profile.attendanceStats.present} present / {profile.attendanceStats.absent} absent)</dd></div>
-              <div><dt className="text-xs text-[#A0A0A0]">Last Visit</dt><dd className="font-mono-num text-white">{profile.attendanceStats.lastVisit ? formatDisplayDate(profile.attendanceStats.lastVisit) : 'No visits yet'}</dd></div>
+              <div><dt className="text-xs text-[#9BA9BC]">Total Fee</dt><dd className="font-mono-num text-white">{formatINR(m.totalFee)}</dd></div>
+              <div><dt className="text-xs text-[#9BA9BC]">Payment Status</dt><dd className="text-white">{m.paymentSummaryStatus}</dd></div>
             </dl>
           </div>
         </div>
 
         {/* Payment History */}
-        <div className="rounded-xl border border-[#242424] bg-[#151515] p-5">
+        <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5">
           <h2 className="text-sm font-semibold text-white mb-4">Payment History</h2>
           {profile.payments.length === 0 ? (
-            <p className="text-xs text-[#A0A0A0]">No payments recorded yet for this member.</p>
+            <p className="text-xs text-[#9BA9BC]">No payments recorded yet for this member.</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-[#242424] text-xs text-[#A0A0A0]">
+                <thead className="border-b border-[#1F2A3A] text-xs text-[#9BA9BC]">
                   <tr>
                     <th className="py-2.5 pr-4 font-medium">Receipt</th>
                     <th className="py-2.5 pr-4 font-medium">Date</th>
@@ -577,13 +577,13 @@ export function MembersView({
                     <th className="py-2.5 font-medium text-right">PDF</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#202020]">
+                <tbody className="divide-y divide-[#192231]">
                   {profile.payments.map((p) => (
-                    <tr key={p.id} className="hover:bg-[#1a1a1a]">
+                    <tr key={p.id} className="hover:bg-[#141B26]">
                       <td className="py-3 pr-4 font-mono-num text-xs text-white">{p.receiptNumber}</td>
-                      <td className="py-3 pr-4 font-mono-num text-xs text-[#A0A0A0]">{formatDisplayDate(p.paymentDate)}</td>
+                      <td className="py-3 pr-4 font-mono-num text-xs text-[#9BA9BC]">{formatDisplayDate(p.paymentDate)}</td>
                       <td className="py-3 pr-4 text-xs text-[#D4D4D4]">{p.paymentMethod}</td>
-                      <td className="py-3 pr-4 font-mono-num text-xs text-[#A0A0A0]">{p.transactionId}</td>
+                      <td className="py-3 pr-4 font-mono-num text-xs text-[#9BA9BC]">{p.transactionId}</td>
                       <td className="py-3 pr-4"><StatusText status={p.status} /></td>
                       <td className="py-3 pr-4 text-right font-mono-num font-medium text-white">{formatINR(p.amount)}</td>
                       <td className="py-3 text-right">
@@ -600,7 +600,7 @@ export function MembersView({
                             })
                           }
                           aria-label={`Download receipt ${p.receiptNumber}`}
-                          className="inline-flex items-center gap-1 rounded-md border border-[#2c2c2c] px-2 py-1 text-xs text-[#B7F536] hover:bg-[#222] cursor-pointer"
+                          className="inline-flex items-center gap-1 rounded-md border border-[#243247] px-2 py-1 text-xs text-[#7DD3FC] hover:bg-[#222] cursor-pointer"
                         >
                           <Download className="h-3.5 w-3.5" />
                           <span>PDF</span>
@@ -616,14 +616,14 @@ export function MembersView({
 
         {/* Weight Progress & Activity History */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div className="rounded-xl border border-[#242424] bg-[#151515] p-5">
+          <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5">
             <div className="flex items-center justify-between mb-4">
               <div>
                 <h2 className="text-sm font-semibold text-white">Weight Progress</h2>
-                <p className="text-xs text-[#A0A0A0]">
+                <p className="text-xs text-[#9BA9BC]">
                   Current: <span className="font-mono-num text-white">{m.weightKg} kg</span>
                   {profile.weightRecords.length > 1 && (
-                    <span> · Change: <span className="font-mono-num text-[#B7F536]">{weightDelta > 0 ? `+${weightDelta}` : weightDelta} kg</span></span>
+                    <span> · Change: <span className="font-mono-num text-[#7DD3FC]">{weightDelta > 0 ? `+${weightDelta}` : weightDelta} kg</span></span>
                   )}
                 </p>
               </div>
@@ -633,11 +633,11 @@ export function MembersView({
               <div className="h-[190px] w-full mb-4">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={profile.weightRecords}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#242424" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#1F2A3A" vertical={false} />
                     <XAxis dataKey="date" stroke="#888" fontSize={10} tickFormatter={(d) => String(d).slice(5)} />
                     <YAxis stroke="#888" fontSize={10} domain={['dataMin - 2', 'dataMax + 2']} />
-                    <Tooltip contentStyle={{ backgroundColor: '#151515', border: '1px solid #2e2e2e', fontSize: '12px' }} />
-                    <Line type="monotone" dataKey="weightKg" name="Weight (kg)" stroke="#B7F536" strokeWidth={2} dot={{ r: 3 }} />
+                    <Tooltip contentStyle={{ backgroundColor: '#0E131B', border: '1px solid #243247', fontSize: '12px' }} />
+                    <Line type="monotone" dataKey="weightKg" name="Weight (kg)" stroke="#7DD3FC" strokeWidth={2} dot={{ r: 3 }} />
                   </LineChart>
                 </ResponsiveContainer>
               </div>
@@ -666,16 +666,16 @@ export function MembersView({
             )}
           </div>
 
-          <div className="rounded-xl border border-[#242424] bg-[#151515] p-5">
+          <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5">
             <h2 className="text-sm font-semibold text-white mb-4">Activity & Renewal History</h2>
             <div className="space-y-3 max-h-[280px] overflow-y-auto pr-1">
               {profile.activityLogs.length === 0 && profile.subscriptionHistory.length === 0 && (
-                <p className="text-xs text-[#A0A0A0]">No activity logged yet.</p>
+                <p className="text-xs text-[#9BA9BC]">No activity logged yet.</p>
               )}
               {profile.activityLogs.map((log) => (
-                <div key={log.id} className="border-b border-[#202020] pb-2.5 last:border-0">
+                <div key={log.id} className="border-b border-[#192231] pb-2.5 last:border-0">
                   <p className="text-xs font-medium text-white">{log.action}</p>
-                  <p className="text-xs text-[#A0A0A0] mt-0.5">{log.details}</p>
+                  <p className="text-xs text-[#9BA9BC] mt-0.5">{log.details}</p>
                   <p className="text-[11px] font-mono-num text-[#666] mt-0.5">
                     {new Date(log.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
                   </p>
@@ -805,7 +805,7 @@ export function MembersView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold text-white">Members</h1>
-          <p className="text-xs text-[#A0A0A0] mt-0.5">{members.length} total registered members</p>
+          <p className="text-xs text-[#9BA9BC] mt-0.5">{members.length} total registered members</p>
         </div>
         {!readOnly && (
           <button type="button" onClick={() => setShowAdd(true)} className={btnPrimaryClass}>
@@ -828,7 +828,7 @@ export function MembersView({
           />
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[#242424] bg-[#151515] p-1">
+        <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[#1F2A3A] bg-[#0E131B] p-1">
           {[
             { id: 'all', label: 'All' },
             { id: 'active', label: 'Active' },
@@ -841,7 +841,7 @@ export function MembersView({
               type="button"
               onClick={() => setStatusFilter(f.id)}
               className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-                statusFilter === f.id ? 'bg-[#B7F536] text-[#080808]' : 'text-[#A0A0A0] hover:text-white'
+                statusFilter === f.id ? 'bg-[#7DD3FC] text-[#05070B]' : 'text-[#9BA9BC] hover:text-white'
               }`}
             >
               {f.label}
@@ -858,10 +858,10 @@ export function MembersView({
           action={!readOnly ? <button type="button" onClick={() => setShowAdd(true)} className={btnPrimaryClass}>Add New Member</button> : undefined}
         />
       ) : (
-        <div className="rounded-xl border border-[#242424] bg-[#151515] overflow-hidden">
+        <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#242424] bg-[#121212] text-xs text-[#A0A0A0]">
+              <thead className="border-b border-[#1F2A3A] bg-[#0B0F16] text-xs text-[#9BA9BC]">
                 <tr>
                   <th className="px-4 py-3 font-medium">Member</th>
                   <th className="px-4 py-3 font-medium">Phone</th>
@@ -873,12 +873,12 @@ export function MembersView({
                   <th className="px-4 py-3 font-medium text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#202020]">
+              <tbody className="divide-y divide-[#192231]">
                 {filtered.map((m) => (
                   <tr
                     key={m.id}
                     onClick={() => onSelectMember(m.id)}
-                    className="hover:bg-[#1a1a1a] transition-colors cursor-pointer"
+                    className="hover:bg-[#141B26] transition-colors cursor-pointer"
                   >
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
@@ -891,7 +891,7 @@ export function MembersView({
                     </td>
                     <td className="px-4 py-3 font-mono-num text-xs text-[#D4D4D4] whitespace-nowrap">{m.phone}</td>
                     <td className="px-4 py-3 text-xs text-[#D4D4D4] whitespace-nowrap">{m.planName}</td>
-                    <td className="px-4 py-3 font-mono-num text-xs text-[#A0A0A0] whitespace-nowrap">
+                    <td className="px-4 py-3 font-mono-num text-xs text-[#9BA9BC] whitespace-nowrap">
                       {formatDisplayDate(m.expiryDate)}
                       <span className="block text-[10px]">
                         {m.remainingDays < 0 ? `${Math.abs(m.remainingDays)}d overdue` : `${m.remainingDays}d left`}
@@ -901,7 +901,7 @@ export function MembersView({
                     <td className="px-4 py-3 text-right font-mono-num text-xs text-[#D4D4D4] whitespace-nowrap">
                       {formatINR(m.amountPaid)} / {formatINR(m.totalFee)}
                     </td>
-                    <td className={`px-4 py-3 text-right font-mono-num text-xs font-semibold whitespace-nowrap ${m.remainingBalance > 0 ? 'text-[#fb923c]' : 'text-[#4ade80]'}`}>
+                    <td className={`px-4 py-3 text-right font-mono-num text-xs font-semibold whitespace-nowrap ${m.remainingBalance > 0 ? 'text-[#fb923c]' : 'text-[#7DD3FC]'}`}>
                       {m.remainingBalance > 0 ? formatINR(m.remainingBalance) : 'Paid'}
                     </td>
                     <td className="px-4 py-3 text-right" onClick={(e) => e.stopPropagation()}>
@@ -965,7 +965,7 @@ export function MembersView({
             <Field label="Medical Notes (optional)"><input className={inputClass} value={newForm.medicalNotes} onChange={(e) => setNewForm({ ...newForm, medicalNotes: e.target.value })} /></Field>
           </div>
 
-          <div className="border-t border-[#262626] pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="border-t border-[#1F2A3A] pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Field label="Membership Plan" required>
               <select className={inputClass} value={newForm.planId} onChange={(e) => handlePlanChangeInAdd(e.target.value, newForm.startDate)}>
                 {plans.map((p) => <option key={p.id} value={p.id}>{p.name} — {formatINR(p.price)} ({p.durationDays}d)</option>)}
@@ -984,7 +984,7 @@ export function MembersView({
               <input type="number" min={0} className={inputClass} value={newForm.amountPaid} onChange={(e) => setNewForm({ ...newForm, amountPaid: e.target.value })} />
             </Field>
             <Field label="Remaining Balance">
-              <div className="rounded-lg border border-[#2c2c2c] bg-[#101010] px-3 py-2.5 font-mono-num text-sm font-semibold text-[#fb923c]">
+              <div className="rounded-lg border border-[#243247] bg-[#080C12] px-3 py-2.5 font-mono-num text-sm font-semibold text-[#fb923c]">
                 {formatINR(Math.max(0, Number(newForm.totalFee || 0) - Number(newForm.amountPaid || 0)))}
               </div>
             </Field>

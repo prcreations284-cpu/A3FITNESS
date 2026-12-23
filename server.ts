@@ -1418,9 +1418,17 @@ async function startServer() {
     }
     const updated = mutateStore((state) => {
       const incoming = req.body;
+      const incomingPromo = incoming.promoBanner && typeof incoming.promoBanner === 'object' ? incoming.promoBanner : {};
+      const promoMode = ['timer', 'offer', 'both'].includes(incomingPromo.mode) ? incomingPromo.mode : state.website.promoBanner.mode;
+      const promoDisplay = ['inline', 'popup'].includes(incomingPromo.displayStyle) ? incomingPromo.displayStyle : state.website.promoBanner.displayStyle;
+      const promoCta = ['register', 'whatsapp', 'plans'].includes(incomingPromo.ctaAction) ? incomingPromo.ctaAction : state.website.promoBanner.ctaAction;
+
       state.website = {
         ...state.website,
         ...incoming,
+        whatsappNumber: typeof incoming.whatsappNumber === 'string' && incoming.whatsappNumber.trim()
+          ? incoming.whatsappNumber.trim().slice(0, 24)
+          : state.website.whatsappNumber,
         heroImageUrl: safeUrl(incoming.heroImageUrl) || state.website.heroImageUrl,
         socialLinks: {
           instagram: safeUrl(incoming.socialLinks?.instagram ?? state.website.socialLinks.instagram),
@@ -1431,10 +1439,30 @@ async function startServer() {
           ...state.website.sectionVisibility,
           ...(incoming.sectionVisibility || {}),
         },
+        promoBanner: {
+          ...state.website.promoBanner,
+          ...incomingPromo,
+          enabled: typeof incomingPromo.enabled === 'boolean' ? incomingPromo.enabled : state.website.promoBanner.enabled,
+          mode: promoMode,
+          displayStyle: promoDisplay,
+          ctaAction: promoCta,
+          badgeText: typeof incomingPromo.badgeText === 'string' ? incomingPromo.badgeText.slice(0, 60) : state.website.promoBanner.badgeText,
+          headline: typeof incomingPromo.headline === 'string' ? incomingPromo.headline.slice(0, 140) : state.website.promoBanner.headline,
+          subtext: typeof incomingPromo.subtext === 'string' ? incomingPromo.subtext.slice(0, 320) : state.website.promoBanner.subtext,
+          promoCode: typeof incomingPromo.promoCode === 'string' ? incomingPromo.promoCode.slice(0, 40) : state.website.promoBanner.promoCode,
+          expiredMessage: typeof incomingPromo.expiredMessage === 'string' ? incomingPromo.expiredMessage.slice(0, 160) : state.website.promoBanner.expiredMessage,
+          ctaLabel: typeof incomingPromo.ctaLabel === 'string' ? incomingPromo.ctaLabel.slice(0, 60) : state.website.promoBanner.ctaLabel,
+          targetIsoDate: typeof incomingPromo.targetIsoDate === 'string' && !Number.isNaN(Date.parse(incomingPromo.targetIsoDate))
+            ? new Date(incomingPromo.targetIsoDate).toISOString()
+            : state.website.promoBanner.targetIsoDate,
+          highlightPoints: Array.isArray(incomingPromo.highlightPoints)
+            ? incomingPromo.highlightPoints.map((x: unknown) => String(x || '').trim().slice(0, 100)).filter(Boolean).slice(0, 6)
+            : state.website.promoBanner.highlightPoints,
+        },
         publishedAt: new Date().toISOString(),
       };
       pushNotification(state, 'admin', 'Website content published', 'Public A3FITNESS website updated by Agency Admin.');
-      logActivity(state, req.user!.name, 'agency_admin', 'Published website changes', 'website', 'public-site', 'Updated homepage content, media, or contact settings');
+      logActivity(state, req.user!.name, 'agency_admin', 'Published website changes', 'website', 'public-site', 'Updated homepage content, promo timer/offers, or contact settings');
       return state.website;
     });
     res.json({ website: updated });

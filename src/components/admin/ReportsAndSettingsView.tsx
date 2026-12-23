@@ -38,7 +38,6 @@ const REPORT_TYPES = [
   { id: 'expired', label: 'Expired Memberships' },
   { id: 'registrations', label: 'New Registrations' },
   { id: 'renewals', label: 'Membership Renewals' },
-  { id: 'attendance', label: 'Attendance Records' },
   { id: 'trainers', label: 'Trainer Performance' },
   { id: 'expenses', label: 'Operating Expenses' },
 ] as const;
@@ -126,12 +125,6 @@ export function ReportsView({ onToast }: { onToast: (msg: string, tone?: 'ok' | 
           headers: ['Plan', 'Action', 'Start', 'Expiry', 'Fee', 'Notes'],
           rows: data.datasets.renewals.map((r) => [r.planName, r.action, r.startDate, r.expiryDate, r.totalFee, r.notes]),
         };
-      case 'attendance':
-        return {
-          title: 'Attendance Report',
-          headers: ['Member ID', 'Name', 'Date', 'Check-in', 'Status'],
-          rows: data.datasets.attendance.map((a) => [a.memberCode, a.memberName, a.date, a.checkInTime, a.status]),
-        };
       case 'trainers':
         return {
           title: 'Trainer Performance Report',
@@ -154,13 +147,13 @@ export function ReportsView({ onToast }: { onToast: (msg: string, tone?: 'ok' | 
       <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold text-white">Reports & Analytics</h1>
-          <p className="text-xs text-[#A0A0A0] mt-0.5">Filter by custom date range and export to PDF, Excel, or CSV.</p>
+          <p className="text-xs text-[#9BA9BC] mt-0.5">Filter by custom date range and export to PDF, Excel, or CSV.</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 rounded-lg border border-[#242424] bg-[#151515] p-1">
+          <div className="flex items-center gap-1 rounded-lg border border-[#1F2A3A] bg-[#0E131B] p-1">
             {(['daily', 'weekly', 'monthly', 'yearly'] as const).map((p) => (
-              <button key={p} type="button" onClick={() => setQuickRange(p)} className="rounded px-2.5 py-1 text-xs capitalize text-[#A0A0A0] hover:bg-[#222] hover:text-white cursor-pointer">
+              <button key={p} type="button" onClick={() => setQuickRange(p)} className="rounded px-2.5 py-1 text-xs capitalize text-[#9BA9BC] hover:bg-[#222] hover:text-white cursor-pointer">
                 {p}
               </button>
             ))}
@@ -173,22 +166,22 @@ export function ReportsView({ onToast }: { onToast: (msg: string, tone?: 'ok' | 
 
       {data && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          <div className="rounded-xl border border-[#242424] bg-[#151515] p-4">
-            <p className="text-xs text-[#A0A0A0]">Revenue</p>
-            <p className="mt-1 font-mono-num text-xl font-semibold text-[#4ade80]">{formatINR(data.summary.totalRevenue)}</p>
+          <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-4">
+            <p className="text-xs text-[#9BA9BC]">Revenue</p>
+            <p className="mt-1 font-mono-num text-xl font-semibold text-[#7DD3FC]">{formatINR(data.summary.totalRevenue)}</p>
           </div>
-          <div className="rounded-xl border border-[#242424] bg-[#151515] p-4">
-            <p className="text-xs text-[#A0A0A0]">Expenses</p>
+          <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-4">
+            <p className="text-xs text-[#9BA9BC]">Expenses</p>
             <p className="mt-1 font-mono-num text-xl font-semibold text-[#fb923c]">{formatINR(data.summary.totalExpenses)}</p>
           </div>
-          <div className="rounded-xl border border-[#242424] bg-[#151515] p-4">
-            <p className="text-xs text-[#A0A0A0]">Net Profit</p>
-            <p className={`mt-1 font-mono-num text-xl font-semibold ${data.summary.netProfit >= 0 ? 'text-[#B7F536]' : 'text-[#f87171]'}`}>
+          <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-4">
+            <p className="text-xs text-[#9BA9BC]">Net Profit</p>
+            <p className={`mt-1 font-mono-num text-xl font-semibold ${data.summary.netProfit >= 0 ? 'text-[#7DD3FC]' : 'text-[#f87171]'}`}>
               {formatINR(data.summary.netProfit)}
             </p>
           </div>
-          <div className="rounded-xl border border-[#242424] bg-[#151515] p-4">
-            <p className="text-xs text-[#A0A0A0]">Registrations / Renewals</p>
+          <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-4">
+            <p className="text-xs text-[#9BA9BC]">Registrations / Renewals</p>
             <p className="mt-1 font-mono-num text-xl font-semibold text-white">
               {data.summary.registrationsCount} / {data.summary.renewalsCount}
             </p>
@@ -222,7 +215,7 @@ export function ReportsView({ onToast }: { onToast: (msg: string, tone?: 'ok' | 
         </div>
       </div>
 
-      <div className="rounded-xl border border-[#242424] bg-[#151515] overflow-hidden">
+      <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] overflow-hidden">
         {loading ? (
           <div className="p-10 text-center text-xs text-[#888]">Generating report...</div>
         ) : table.rows.length === 0 ? (
@@ -230,14 +223,14 @@ export function ReportsView({ onToast }: { onToast: (msg: string, tone?: 'ok' | 
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#242424] bg-[#121212] text-xs text-[#A0A0A0]">
+              <thead className="border-b border-[#1F2A3A] bg-[#0B0F16] text-xs text-[#9BA9BC]">
                 <tr>
                   {table.headers.map((h) => <th key={h} className="px-4 py-3 font-medium whitespace-nowrap">{h}</th>)}
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#202020]">
+              <tbody className="divide-y divide-[#192231]">
                 {table.rows.map((row, idx) => (
-                  <tr key={idx} className="hover:bg-[#1a1a1a]">
+                  <tr key={idx} className="hover:bg-[#141B26]">
                     {row.map((cell, ci) => (
                       <td key={ci} className="px-4 py-2.5 text-xs text-[#D4D4D4] font-mono-num whitespace-nowrap">
                         {String(cell ?? '—')}
@@ -292,15 +285,15 @@ export function SettingsView({ onToast }: { onToast: (msg: string, tone?: 'ok' |
     <div className="space-y-6 animate-fade-in max-w-2xl">
       <div>
         <h1 className="font-display text-3xl font-bold text-white">Access & Settings</h1>
-        <p className="text-xs text-[#A0A0A0] mt-0.5">Manage the separate read-only login for the gym owner.</p>
+        <p className="text-xs text-[#9BA9BC] mt-0.5">Manage the separate read-only login for the gym owner.</p>
       </div>
 
-      <div className="rounded-xl border border-[#242424] bg-[#151515] p-6 space-y-5">
+      <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-6 space-y-5">
         <div className="flex items-start gap-3">
-          <ShieldCheck className="h-5 w-5 text-[#B7F536] shrink-0 mt-0.5" />
+          <ShieldCheck className="h-5 w-5 text-[#7DD3FC] shrink-0 mt-0.5" />
           <div>
             <h2 className="text-sm font-semibold text-white">Owner Dashboard (Strictly Read-Only)</h2>
-            <p className="text-xs text-[#A0A0A0] mt-1">
+            <p className="text-xs text-[#9BA9BC] mt-1">
               {owner ? `Active owner login: ${owner.email}. ` : 'No owner login configured yet. '}
               Every write endpoint on the server rejects owner sessions with HTTP 403 Forbidden.
             </p>
@@ -323,10 +316,10 @@ export function SettingsView({ onToast }: { onToast: (msg: string, tone?: 'ok' |
         </form>
       </div>
 
-      <div className="rounded-xl border border-[#242424] bg-[#151515] p-6 space-y-2">
+      <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-6 space-y-2">
         <h2 className="text-sm font-semibold text-white">Backend Storage</h2>
-        <p className="text-xs text-[#A0A0A0] leading-relaxed">
-          All member records, payments, receipts, expenses, attendance, trainers, notifications, and website edits are currently persisted server-side inside <span className="font-mono text-white">data/a3fitness-db.json</span> (outside browser storage). When you are ready to connect Supabase PostgreSQL and Storage, supply your credentials in <span className="font-mono text-white">.env</span>.
+        <p className="text-xs text-[#9BA9BC] leading-relaxed">
+          All member records, payments, receipts, expenses, trainers, notifications, promo timer/offers, and website edits are currently persisted server-side inside <span className="font-mono text-white">data/a3fitness-db.json</span> (outside browser storage). When you are ready to connect Supabase PostgreSQL and Storage, supply your credentials in <span className="font-mono text-white">.env</span>.
         </p>
       </div>
     </div>

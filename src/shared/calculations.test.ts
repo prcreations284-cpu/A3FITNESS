@@ -2,8 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   addDays,
+  buildWhatsAppJoinUrl,
   classifyExpiringBuckets,
   computeAttendancePercentage,
+  computeCountdownParts,
   computeDashboardAnalytics,
   computeMembershipStatus,
   computePaymentBalances,
@@ -170,3 +172,30 @@ test('computeDashboardAnalytics calculates live KPIs and net profit strictly fro
   assert.equal(result.kpis.totalOutstandingAmount, 3000);
   assert.equal(result.kpis.todaysAttendance, 1);
 });
+
+test('buildWhatsAppJoinUrl creates encoded wa.me link with Indian country code', () => {
+  assert.equal(
+    buildWhatsAppJoinUrl('+918210758776', 'Hi A3FITNESS! I want to join.'),
+    'https://wa.me/918210758776?text=Hi%20A3FITNESS!%20I%20want%20to%20join.',
+  );
+  assert.equal(buildWhatsAppJoinUrl('8210758776'), 'https://wa.me/918210758776');
+});
+
+test('computeCountdownParts splits remaining milliseconds accurately and handles expired dates', () => {
+  const base = Date.parse('2026-12-23T12:00:00.000Z');
+  const future = new Date(base + ((2 * 86400 + 5 * 3600 + 14 * 60 + 9) * 1000)).toISOString();
+  const res = computeCountdownParts(future, base);
+  assert.equal(res.expired, false);
+  assert.equal(res.days, 2);
+  assert.equal(res.hours, 5);
+  assert.equal(res.minutes, 14);
+  assert.equal(res.seconds, 9);
+
+  const past = computeCountdownParts('2026-12-23T11:59:59.000Z', base);
+  assert.equal(past.expired, true);
+  assert.equal(past.totalMs, 0);
+
+  const bad = computeCountdownParts('invalid-date', base);
+  assert.equal(bad.expired, true);
+});
+

@@ -73,7 +73,7 @@ export function exportTablePDF(title: string, subtitle: string, headers: string[
   // Brand header
   doc.setFillColor(12, 12, 12);
   doc.rect(0, 0, pageWidth, 68, 'F');
-  doc.setTextColor(183, 245, 54);
+  doc.setTextColor(125, 211, 252);
   doc.setFontSize(20);
   doc.setFont('helvetica', 'bold');
   doc.text('A3FITNESS', margin, 36);
@@ -144,10 +144,10 @@ export function downloadPaymentReceiptPDF(params: {
   // Header band
   doc.setFillColor(8, 8, 8);
   doc.rect(0, 0, w, 118, 'F');
-  doc.setFillColor(183, 245, 54);
+  doc.setFillColor(125, 211, 252);
   doc.rect(0, 114, w, 4, 'F');
 
-  doc.setTextColor(183, 245, 54);
+  doc.setTextColor(125, 211, 252);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(28);
   doc.text('A3FITNESS', m, 56);

@@ -67,9 +67,9 @@ export function AuthScreen({
   };
 
   return (
-    <div className="min-h-screen bg-[#080808] grid grid-cols-1 lg:grid-cols-12">
+    <div className="min-h-screen bg-[#05070B] grid grid-cols-1 lg:grid-cols-12">
       {/* Visual Side */}
-      <div className="hidden lg:flex lg:col-span-6 relative flex-col justify-between p-12 border-r border-[#1c1c1c] overflow-hidden">
+      <div className="hidden lg:flex lg:col-span-6 relative flex-col justify-between p-12 border-r border-[#1A2434] overflow-hidden">
         {heroImageUrl && (
           <img
             src={heroImageUrl}
@@ -78,18 +78,18 @@ export function AuthScreen({
             referrerPolicy="no-referrer"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-[#080808]/60 to-[#080808]/80" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#05070B] via-[#05070B]/60 to-[#05070B]/80" />
         <div className="relative z-10">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-2 text-xs text-[#A0A0A0] hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-xs text-[#9BA9BC] hover:text-white transition-colors cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Back to Public Website</span>
           </button>
           <p className="mt-8 font-display text-4xl font-bold text-white">
-            A3<span className="text-[#B7F536]">FITNESS</span>
+            A3<span className="text-[#7DD3FC]">FITNESS</span>
           </p>
         </div>
 
@@ -99,17 +99,17 @@ export function AuthScreen({
           </h1>
           <div className="space-y-4 text-sm text-[#B8B8B8]">
             <div className="flex items-start gap-3">
-              <ShieldCheck className="h-5 w-5 text-[#B7F536] shrink-0 mt-0.5" />
+              <ShieldCheck className="h-5 w-5 text-[#7DD3FC] shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium text-white">Agency Admin Panel</p>
-                <p className="text-xs text-[#A0A0A0]">Full management of members, renewals, partial payments, receipts, expenses, attendance, trainers, and website content.</p>
+                <p className="text-xs text-[#9BA9BC]">Full management of members, renewals, partial payments, receipts, expenses, trainers, live offer timers, and website content.</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
-              <Eye className="h-5 w-5 text-[#A0A0A0] shrink-0 mt-0.5" />
+              <Eye className="h-5 w-5 text-[#9BA9BC] shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium text-white">Owner Dashboard (Read-Only)</p>
-                <p className="text-xs text-[#A0A0A0]">Strictly read-only live view enforced on the backend API — complete transparency with zero edit permissions.</p>
+                <p className="text-xs text-[#9BA9BC]">Strictly read-only live view enforced on the backend API — complete transparency with zero edit permissions.</p>
               </div>
             </div>
           </div>
@@ -123,18 +123,18 @@ export function AuthScreen({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-2 text-xs text-[#A0A0A0] hover:text-white cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs text-[#9BA9BC] hover:text-white cursor-pointer"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Back to Website</span>
             </button>
             <p className="mt-4 font-display text-3xl font-bold text-white">
-              A3<span className="text-[#B7F536]">FITNESS</span>
+              A3<span className="text-[#7DD3FC]">FITNESS</span>
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#242424] bg-[#151515] p-7">
-            <div className="flex items-center gap-2.5 text-[#B7F536] mb-2">
+          <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-7">
+            <div className="flex items-center gap-2.5 text-[#7DD3FC] mb-2">
               <Lock className="h-4 w-4" />
               <span className="text-xs font-medium">
                 {setupRequired ? 'First-Run Security Setup' : 'Secure Portal Sign In'}
@@ -144,7 +144,7 @@ export function AuthScreen({
             {setupRequired ? (
               <>
                 <h2 className="text-2xl font-semibold text-white">Create Admin Access</h2>
-                <p className="mt-1.5 text-xs text-[#A0A0A0] leading-relaxed">
+                <p className="mt-1.5 text-xs text-[#9BA9BC] leading-relaxed">
                   Set your Agency Admin password to unlock the control centre. Optionally configure a separate read-only Owner login now or later in Settings.
                 </p>
 
@@ -170,7 +170,7 @@ export function AuthScreen({
                     />
                   </Field>
 
-                  <div className="pt-3 border-t border-[#262626] space-y-4">
+                  <div className="pt-3 border-t border-[#1F2A3A] space-y-4">
                     <p className="text-xs font-medium text-[#D4D4D4]">Optional: Owner Read-Only Account</p>
                     <Field label="Owner Email">
                       <input
@@ -207,7 +207,7 @@ export function AuthScreen({
             ) : (
               <>
                 <h2 className="text-2xl font-semibold text-white">Sign In to A3FITNESS</h2>
-                <p className="mt-1.5 text-xs text-[#A0A0A0]">
+                <p className="mt-1.5 text-xs text-[#9BA9BC]">
                   Enter your Agency Admin or read-only Owner credentials.
                 </p>
 

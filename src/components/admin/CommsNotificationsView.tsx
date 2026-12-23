@@ -79,7 +79,7 @@ export function NotificationsView({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold text-white">Notifications & Activity Log</h1>
-          <p className="text-xs text-[#A0A0A0] mt-0.5">Internal gym updates for the management desk. Dismissing never deletes underlying records.</p>
+          <p className="text-xs text-[#9BA9BC] mt-0.5">Internal gym updates for the management desk. Dismissing never deletes underlying records.</p>
         </div>
         {!readOnly && notifications.some((n) => !n.read) && (
           <button type="button" onClick={markAllRead} className={btnSecondaryClass}>
@@ -89,11 +89,11 @@ export function NotificationsView({
         )}
       </div>
 
-      <div className="inline-flex items-center gap-1 rounded-lg border border-[#242424] bg-[#151515] p-1">
-        <button type="button" onClick={() => setTab('notifications')} className={`rounded-md px-3.5 py-1.5 text-xs font-medium cursor-pointer ${tab === 'notifications' ? 'bg-[#B7F536] text-[#080808]' : 'text-[#A0A0A0] hover:text-white'}`}>
+      <div className="inline-flex items-center gap-1 rounded-lg border border-[#1F2A3A] bg-[#0E131B] p-1">
+        <button type="button" onClick={() => setTab('notifications')} className={`rounded-md px-3.5 py-1.5 text-xs font-medium cursor-pointer ${tab === 'notifications' ? 'bg-[#7DD3FC] text-[#05070B]' : 'text-[#9BA9BC] hover:text-white'}`}>
           Alerts ({notifications.length})
         </button>
-        <button type="button" onClick={() => setTab('activity')} className={`rounded-md px-3.5 py-1.5 text-xs font-medium cursor-pointer ${tab === 'activity' ? 'bg-[#B7F536] text-[#080808]' : 'text-[#A0A0A0] hover:text-white'}`}>
+        <button type="button" onClick={() => setTab('activity')} className={`rounded-md px-3.5 py-1.5 text-xs font-medium cursor-pointer ${tab === 'activity' ? 'bg-[#7DD3FC] text-[#05070B]' : 'text-[#9BA9BC] hover:text-white'}`}>
           Activity Log ({activityLogs.length})
         </button>
       </div>
@@ -107,15 +107,15 @@ export function NotificationsView({
               <div
                 key={n.id}
                 className={`rounded-xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-                  n.read ? 'border-[#202020] bg-[#121212]' : 'border-[#B7F536]/40 bg-[#171717]'
+                  n.read ? 'border-[#192231] bg-[#0B0F16]' : 'border-[#7DD3FC]/40 bg-[#171717]'
                 }`}
               >
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-medium text-white">
-                    {!n.read && <span className="text-[#B7F536] mr-1.5">Unread ·</span>}
+                    {!n.read && <span className="text-[#7DD3FC] mr-1.5">Unread ·</span>}
                     {n.title}
                   </p>
-                  <p className="mt-0.5 text-xs text-[#A0A0A0]">{n.message}</p>
+                  <p className="mt-0.5 text-xs text-[#9BA9BC]">{n.message}</p>
                   <p className="mt-1 font-mono-num text-[11px] text-[#666]">
                     {new Date(n.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
                   </p>
@@ -123,17 +123,17 @@ export function NotificationsView({
 
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
                   {n.memberId && (
-                    <button type="button" onClick={() => onOpenMember(n.memberId!)} className="rounded-md border border-[#2c2c2c] px-2.5 py-1.5 text-xs text-[#B7F536] hover:bg-[#222] cursor-pointer">
+                    <button type="button" onClick={() => onOpenMember(n.memberId!)} className="rounded-md border border-[#243247] px-2.5 py-1.5 text-xs text-[#7DD3FC] hover:bg-[#222] cursor-pointer">
                       Open Member
                     </button>
                   )}
                   {n.enquiryId && (
-                    <button type="button" onClick={onOpenEnquiries} className="rounded-md border border-[#2c2c2c] px-2.5 py-1.5 text-xs text-[#B7F536] hover:bg-[#222] cursor-pointer">
+                    <button type="button" onClick={onOpenEnquiries} className="rounded-md border border-[#243247] px-2.5 py-1.5 text-xs text-[#7DD3FC] hover:bg-[#222] cursor-pointer">
                       Open Enquiries
                     </button>
                   )}
                   {!readOnly && !n.read && (
-                    <button type="button" onClick={() => markRead(n.id)} className="rounded-md border border-[#2c2c2c] px-2.5 py-1.5 text-xs text-[#D4D4D4] hover:bg-[#222] cursor-pointer">
+                    <button type="button" onClick={() => markRead(n.id)} className="rounded-md border border-[#243247] px-2.5 py-1.5 text-xs text-[#D4D4D4] hover:bg-[#222] cursor-pointer">
                       Mark Read
                     </button>
                   )}
@@ -148,14 +148,14 @@ export function NotificationsView({
           </div>
         )
       ) : (
-        <div className="rounded-xl border border-[#242424] bg-[#151515] divide-y divide-[#202020]">
+        <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] divide-y divide-[#192231]">
           {activityLogs.map((log) => (
             <div key={log.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <p className="text-sm font-medium text-white">
                   {log.action} <span className="text-xs font-normal text-[#888]">by {log.actorName}</span>
                 </p>
-                <p className="text-xs text-[#A0A0A0] mt-0.5">{log.details}</p>
+                <p className="text-xs text-[#9BA9BC] mt-0.5">{log.details}</p>
               </div>
               <span className="font-mono-num text-[11px] text-[#666] whitespace-nowrap">
                 {new Date(log.createdAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}
@@ -227,7 +227,7 @@ export function ManualCommunicationView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold text-white">Manual Member Communication Centre</h1>
-          <p className="text-xs text-[#A0A0A0] mt-0.5">
+          <p className="text-xs text-[#9BA9BC] mt-0.5">
             Direct contact directory only — no automated messaging or bots. Copy numbers, dial, or open WhatsApp manually.
           </p>
         </div>
@@ -248,19 +248,19 @@ export function ManualCommunicationView({
           const memberNotes = notesByMember.get(m.id) ?? [];
           const cleanWa = sanitizePhoneForLink(m.phone);
           return (
-            <div key={m.id} className="rounded-xl border border-[#242424] bg-[#151515] p-5">
+            <div key={m.id} className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 <div className="flex items-center gap-3.5">
                   <Avatar name={m.fullName} src={m.photoUrl} size="md" />
                   <div>
-                    <button type="button" onClick={() => onOpenMember(m.id)} className="text-sm font-semibold text-white hover:text-[#B7F536] cursor-pointer">
+                    <button type="button" onClick={() => onOpenMember(m.id)} className="text-sm font-semibold text-white hover:text-[#7DD3FC] cursor-pointer">
                       {m.fullName}
                     </button>
-                    <p className="text-xs text-[#A0A0A0]">
+                    <p className="text-xs text-[#9BA9BC]">
                       <span className="font-mono-num text-white">{m.phone}</span> · <StatusText status={m.status} /> · Expires {formatDisplayDate(m.expiryDate)}
                     </p>
                     <p className="text-xs text-[#888] mt-0.5">
-                      Pending: <span className={`font-mono-num ${m.remainingBalance > 0 ? 'text-[#f87171]' : 'text-[#4ade80]'}`}>{formatINR(m.remainingBalance)}</span>
+                      Pending: <span className={`font-mono-num ${m.remainingBalance > 0 ? 'text-[#f87171]' : 'text-[#7DD3FC]'}`}>{formatINR(m.remainingBalance)}</span>
                       {' · '}Last contact: <span className="font-mono-num">{m.lastCommunicationDate ? formatDisplayDate(m.lastCommunicationDate) : 'Not contacted yet'}</span>
                     </p>
                   </div>
@@ -270,16 +270,16 @@ export function ManualCommunicationView({
                   <CopyPhoneButton phone={m.phone} compact />
                   <a
                     href={`tel:${m.phone}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1a1a1a] hover:bg-[#242424] px-3 py-1.5 text-xs text-white transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#243247] bg-[#141B26] hover:bg-[#1F2A3A] px-3 py-1.5 text-xs text-white transition-colors"
                   >
-                    <Phone className="h-3.5 w-3.5 text-[#A0A0A0]" />
+                    <Phone className="h-3.5 w-3.5 text-[#9BA9BC]" />
                     <span>Dial</span>
                   </a>
                   <a
                     href={`https://wa.me/${cleanWa}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#2c2c2c] bg-[#1a1a1a] hover:bg-[#242424] px-3 py-1.5 text-xs text-[#4ade80] transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#243247] bg-[#141B26] hover:bg-[#1F2A3A] px-3 py-1.5 text-xs text-[#7DD3FC] transition-colors"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     <span>Open WhatsApp</span>

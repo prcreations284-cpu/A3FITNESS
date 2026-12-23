@@ -240,6 +240,21 @@ export interface TransformationCase {
   imageUrl: string;
 }
 
+export interface PromoScreenConfig {
+  enabled: boolean;
+  mode: 'timer' | 'offer' | 'both';
+  displayStyle: 'inline' | 'popup';
+  badgeText: string;
+  headline: string;
+  subtext: string;
+  promoCode: string;
+  highlightPoints: string[];
+  targetIsoDate: string;
+  expiredMessage: string;
+  ctaLabel: string;
+  ctaAction: 'register' | 'whatsapp' | 'plans';
+}
+
 export interface WebsiteContent {
   heroHeading: string;
   tagline: string;
@@ -252,6 +267,7 @@ export interface WebsiteContent {
   equipmentGallery: GalleryItem[];
   transformations: TransformationCase[];
   contactPhone: string;
+  whatsappNumber: string;
   contactEmail: string;
   address: string;
   city: string;
@@ -274,6 +290,7 @@ export interface WebsiteContent {
     memberships: boolean;
     location: boolean;
   };
+  promoBanner: PromoScreenConfig;
   publishedAt: string;
 }
 

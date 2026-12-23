@@ -98,6 +98,39 @@ export function sanitizePhoneForLink(phone: string): string {
   return digits;
 }
 
+export function buildWhatsAppJoinUrl(phone: string, message?: string): string {
+  const clean = sanitizePhoneForLink(phone || '+918210758776');
+  const text = message ? `?text=${encodeURIComponent(message)}` : '';
+  return `https://wa.me/${clean}${text}`;
+}
+
+export function computeCountdownParts(
+  targetIsoDate: string,
+  nowMs: number = Date.now(),
+): {
+  expired: boolean;
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  totalMs: number;
+} {
+  const targetMs = Date.parse(targetIsoDate);
+  if (!Number.isFinite(targetMs)) {
+    return { expired: true, days: 0, hours: 0, minutes: 0, seconds: 0, totalMs: 0 };
+  }
+  const diff = Math.max(0, targetMs - nowMs);
+  if (diff <= 0) {
+    return { expired: true, days: 0, hours: 0, minutes: 0, seconds: 0, totalMs: 0 };
+  }
+  const totalSeconds = Math.floor(diff / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return { expired: false, days, hours, minutes, seconds, totalMs: diff };
+}
+
 export function getDateRange(
   preset: DateFilterPreset,
   todayStr: string,
@@ -433,7 +466,7 @@ export function computeDashboardAnalytics(
   }
 
   const activeVsExpired = [
-    { name: 'Active', value: enriched.filter((m) => m.status === 'Active').length, color: '#B7F536' },
+    { name: 'Active', value: enriched.filter((m) => m.status === 'Active').length, color: '#7DD3FC' },
     { name: 'Expiring Soon', value: expiringSoon, color: '#F97316' },
     { name: 'Expired', value: alreadyExpired, color: '#EF4444' },
     {

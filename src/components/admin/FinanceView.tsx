@@ -137,7 +137,7 @@ export function PaymentsView({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold text-white">Payments & Collections</h1>
-          <p className="text-xs text-[#A0A0A0] mt-0.5">Partial payments always keep the remaining balance open until fully settled.</p>
+          <p className="text-xs text-[#9BA9BC] mt-0.5">Partial payments always keep the remaining balance open until fully settled.</p>
         </div>
         {!readOnly && (
           <button
@@ -158,20 +158,20 @@ export function PaymentsView({
       {summary && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
           {[
-            { label: "Today's Collection", value: summary.todaysCollection, tone: 'text-[#B7F536]' },
+            { label: "Today's Collection", value: summary.todaysCollection, tone: 'text-[#7DD3FC]' },
             { label: "Yesterday's Collection", value: summary.yesterdaysCollection, tone: 'text-white' },
             { label: 'This Week', value: summary.thisWeeksCollection, tone: 'text-white' },
-            { label: 'This Month', value: summary.thisMonthsCollection, tone: 'text-[#4ade80]' },
-            { label: 'Total Revenue', value: summary.totalRevenue, tone: 'text-[#4ade80]' },
+            { label: 'This Month', value: summary.thisMonthsCollection, tone: 'text-[#7DD3FC]' },
+            { label: 'Total Revenue', value: summary.totalRevenue, tone: 'text-[#7DD3FC]' },
             { label: 'Pending Members', value: summary.pendingPaymentsCount, raw: true, tone: 'text-[#fb923c]' },
             { label: 'Outstanding Amount', value: summary.totalOutstandingAmount, tone: 'text-[#f87171]' },
             { label: 'Advance Payments', value: summary.advancePayments, tone: 'text-white' },
             { label: 'Refunds', value: summary.refunds, tone: 'text-[#f87171]' },
             { label: 'Total Expenses', value: summary.totalExpenses, tone: 'text-[#fb923c]' },
-            { label: 'Net Revenue', value: summary.netRevenue, tone: summary.netRevenue >= 0 ? 'text-[#B7F536]' : 'text-[#f87171]' },
+            { label: 'Net Revenue', value: summary.netRevenue, tone: summary.netRevenue >= 0 ? 'text-[#7DD3FC]' : 'text-[#f87171]' },
           ].map((s) => (
-            <div key={s.label} className="rounded-xl border border-[#242424] bg-[#151515] p-3.5">
-              <p className="text-[11px] text-[#A0A0A0]">{s.label}</p>
+            <div key={s.label} className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-3.5">
+              <p className="text-[11px] text-[#9BA9BC]">{s.label}</p>
               <p className={`mt-1.5 font-mono-num text-lg font-semibold ${s.tone}`}>
                 {s.raw ? s.value : formatINR(s.value)}
               </p>
@@ -182,18 +182,18 @@ export function PaymentsView({
 
       {/* Tabs + Search */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-1 rounded-lg border border-[#242424] bg-[#151515] p-1 w-fit">
+        <div className="inline-flex items-center gap-1 rounded-lg border border-[#1F2A3A] bg-[#0E131B] p-1 w-fit">
           <button
             type="button"
             onClick={() => setTab('history')}
-            className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${tab === 'history' ? 'bg-[#B7F536] text-[#080808]' : 'text-[#A0A0A0] hover:text-white'}`}
+            className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${tab === 'history' ? 'bg-[#7DD3FC] text-[#05070B]' : 'text-[#9BA9BC] hover:text-white'}`}
           >
             Payment History ({payments.length})
           </button>
           <button
             type="button"
             onClick={() => setTab('pending')}
-            className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${tab === 'pending' ? 'bg-[#B7F536] text-[#080808]' : 'text-[#A0A0A0] hover:text-white'}`}
+            className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer ${tab === 'pending' ? 'bg-[#7DD3FC] text-[#05070B]' : 'text-[#9BA9BC] hover:text-white'}`}
           >
             Pending Balances ({pendingMembers.length})
           </button>
@@ -217,10 +217,10 @@ export function PaymentsView({
         pendingMembers.length === 0 ? (
           <EmptyState title="No pending balances" description="Every active member's fee has been paid in full." />
         ) : (
-          <div className="rounded-xl border border-[#242424] bg-[#151515] overflow-hidden">
+          <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className="border-b border-[#242424] bg-[#121212] text-xs text-[#A0A0A0]">
+                <thead className="border-b border-[#1F2A3A] bg-[#0B0F16] text-xs text-[#9BA9BC]">
                   <tr>
                     <th className="px-4 py-3 font-medium">Member</th>
                     <th className="px-4 py-3 font-medium text-right">Total Fee</th>
@@ -230,11 +230,11 @@ export function PaymentsView({
                     <th className="px-4 py-3 font-medium text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#202020]">
+                <tbody className="divide-y divide-[#192231]">
                   {pendingMembers.map((m) => (
-                    <tr key={m.id} className="hover:bg-[#1a1a1a]">
+                    <tr key={m.id} className="hover:bg-[#141B26]">
                       <td className="px-4 py-3">
-                        <button type="button" onClick={() => onOpenMember(m.id)} className="flex items-center gap-3 text-left cursor-pointer hover:text-[#B7F536]">
+                        <button type="button" onClick={() => onOpenMember(m.id)} className="flex items-center gap-3 text-left cursor-pointer hover:text-[#7DD3FC]">
                           <Avatar name={m.fullName} src={m.photoUrl} size="sm" />
                           <div>
                             <p className="font-medium text-white">{m.fullName}</p>
@@ -243,7 +243,7 @@ export function PaymentsView({
                         </button>
                       </td>
                       <td className="px-4 py-3 text-right font-mono-num text-xs text-[#D4D4D4]">{formatINR(m.totalFee)}</td>
-                      <td className="px-4 py-3 text-right font-mono-num text-xs text-[#4ade80]">{formatINR(m.amountPaid)}</td>
+                      <td className="px-4 py-3 text-right font-mono-num text-xs text-[#7DD3FC]">{formatINR(m.amountPaid)}</td>
                       <td className="px-4 py-3 text-right font-mono-num text-xs font-semibold text-[#f87171]">{formatINR(m.remainingBalance)}</td>
                       <td className="px-4 py-3"><StatusText status={m.paymentSummaryStatus} /></td>
                       <td className="px-4 py-3 text-right">
@@ -265,10 +265,10 @@ export function PaymentsView({
           </div>
         )
       ) : (
-        <div className="rounded-xl border border-[#242424] bg-[#151515] overflow-hidden">
+        <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-[#242424] bg-[#121212] text-xs text-[#A0A0A0]">
+              <thead className="border-b border-[#1F2A3A] bg-[#0B0F16] text-xs text-[#9BA9BC]">
                 <tr>
                   <th className="px-4 py-3 font-medium">Member</th>
                   <th className="px-4 py-3 font-medium">Date</th>
@@ -279,21 +279,21 @@ export function PaymentsView({
                   <th className="px-4 py-3 font-medium text-right">Receipt</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#202020]">
+              <tbody className="divide-y divide-[#192231]">
                 {filteredPayments.map((p) => (
-                  <tr key={p.id} className="hover:bg-[#1a1a1a]">
+                  <tr key={p.id} className="hover:bg-[#141B26]">
                     <td className="px-4 py-3">
                       <button type="button" onClick={() => onOpenMember(p.memberId)} className="flex items-center gap-2.5 text-left cursor-pointer">
                         <Avatar name={p.memberName} src={p.memberPhotoUrl} size="sm" />
                         <div>
-                          <p className="font-medium text-white hover:text-[#B7F536]">{p.memberName}</p>
+                          <p className="font-medium text-white hover:text-[#7DD3FC]">{p.memberName}</p>
                           <p className="font-mono-num text-[11px] text-[#888]">{p.receiptNumber}</p>
                         </div>
                       </button>
                     </td>
-                    <td className="px-4 py-3 font-mono-num text-xs text-[#A0A0A0] whitespace-nowrap">{formatDisplayDate(p.paymentDate)}</td>
+                    <td className="px-4 py-3 font-mono-num text-xs text-[#9BA9BC] whitespace-nowrap">{formatDisplayDate(p.paymentDate)}</td>
                     <td className="px-4 py-3 text-xs text-[#D4D4D4] whitespace-nowrap">{p.paymentMethod}</td>
-                    <td className="px-4 py-3 font-mono-num text-xs text-[#A0A0A0] whitespace-nowrap">{p.transactionId}</td>
+                    <td className="px-4 py-3 font-mono-num text-xs text-[#9BA9BC] whitespace-nowrap">{p.transactionId}</td>
                     <td className="px-4 py-3"><StatusText status={p.status} /></td>
                     <td className={`px-4 py-3 text-right font-mono-num text-xs font-semibold whitespace-nowrap ${p.isRefund || p.status === 'Refunded' ? 'text-[#f87171]' : 'text-white'}`}>
                       {p.isRefund || p.status === 'Refunded' ? `-${formatINR(p.amount)}` : formatINR(p.amount)}
@@ -311,7 +311,7 @@ export function PaymentsView({
                             remainingBalance: p.memberRemainingBalance ?? 0,
                           })
                         }
-                        className="inline-flex items-center gap-1 rounded-md border border-[#2c2c2c] px-2.5 py-1 text-xs text-[#B7F536] hover:bg-[#222] cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded-md border border-[#243247] px-2.5 py-1 text-xs text-[#7DD3FC] hover:bg-[#222] cursor-pointer"
                       >
                         <Download className="h-3.5 w-3.5" />
                         <span>PDF</span>
@@ -339,10 +339,10 @@ export function PaymentsView({
           </Field>
 
           {selectedMember && (
-            <div className="rounded-lg border border-[#262626] bg-[#101010] px-4 py-3 flex items-center justify-between text-xs">
-              <span className="text-[#A0A0A0]">Total Fee: <span className="font-mono-num text-white">{formatINR(selectedMember.totalFee)}</span></span>
-              <span className="text-[#A0A0A0]">Paid: <span className="font-mono-num text-[#4ade80]">{formatINR(selectedMember.amountPaid)}</span></span>
-              <span className="text-[#A0A0A0]">Remaining: <span className="font-mono-num text-[#fb923c]">{formatINR(selectedMember.remainingBalance)}</span></span>
+            <div className="rounded-lg border border-[#1F2A3A] bg-[#080C12] px-4 py-3 flex items-center justify-between text-xs">
+              <span className="text-[#9BA9BC]">Total Fee: <span className="font-mono-num text-white">{formatINR(selectedMember.totalFee)}</span></span>
+              <span className="text-[#9BA9BC]">Paid: <span className="font-mono-num text-[#7DD3FC]">{formatINR(selectedMember.amountPaid)}</span></span>
+              <span className="text-[#9BA9BC]">Remaining: <span className="font-mono-num text-[#fb923c]">{formatINR(selectedMember.remainingBalance)}</span></span>
             </div>
           )}
 
@@ -458,7 +458,7 @@ export function ExpensesView({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold text-white">Gym Expenses</h1>
-          <p className="text-xs text-[#A0A0A0] mt-0.5">
+          <p className="text-xs text-[#9BA9BC] mt-0.5">
             Filtered total: <span className="font-mono-num text-white">{formatINR(total)}</span>
           </p>
         </div>
@@ -477,7 +477,7 @@ export function ExpensesView({
             type="button"
             onClick={() => setCatFilter(cat)}
             className={`rounded-md px-3 py-1.5 text-xs font-medium cursor-pointer transition-colors ${
-              catFilter === cat ? 'bg-[#B7F536] text-[#080808]' : 'bg-[#151515] border border-[#242424] text-[#A0A0A0] hover:text-white'
+              catFilter === cat ? 'bg-[#7DD3FC] text-[#05070B]' : 'bg-[#0E131B] border border-[#1F2A3A] text-[#9BA9BC] hover:text-white'
             }`}
           >
             {cat}
@@ -485,10 +485,10 @@ export function ExpensesView({
         ))}
       </div>
 
-      <div className="rounded-xl border border-[#242424] bg-[#151515] overflow-hidden">
+      <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-            <thead className="border-b border-[#242424] bg-[#121212] text-xs text-[#A0A0A0]">
+            <thead className="border-b border-[#1F2A3A] bg-[#0B0F16] text-xs text-[#9BA9BC]">
               <tr>
                 <th className="px-4 py-3 font-medium">Title</th>
                 <th className="px-4 py-3 font-medium">Category</th>
@@ -498,15 +498,15 @@ export function ExpensesView({
                 {!readOnly && <th className="px-4 py-3 font-medium text-right">Action</th>}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#202020]">
+            <tbody className="divide-y divide-[#192231]">
               {filtered.map((ex) => (
-                <tr key={ex.id} className="hover:bg-[#1a1a1a]">
+                <tr key={ex.id} className="hover:bg-[#141B26]">
                   <td className="px-4 py-3">
                     <p className="font-medium text-white">{ex.title}</p>
                     {ex.description && <p className="text-xs text-[#888]">{ex.description}</p>}
                   </td>
                   <td className="px-4 py-3 text-xs text-[#D4D4D4]">{ex.category}</td>
-                  <td className="px-4 py-3 font-mono-num text-xs text-[#A0A0A0]">{formatDisplayDate(ex.date)}</td>
+                  <td className="px-4 py-3 font-mono-num text-xs text-[#9BA9BC]">{formatDisplayDate(ex.date)}</td>
                   <td className="px-4 py-3 text-xs text-[#D4D4D4]">{ex.paymentMethod}</td>
                   <td className="px-4 py-3 text-right font-mono-num text-xs font-semibold text-[#fb923c]">{formatINR(ex.amount)}</td>
                   {!readOnly && (

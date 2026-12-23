@@ -98,7 +98,7 @@ export function MembershipsView({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold text-white">Membership Plans</h1>
-          <p className="text-xs text-[#A0A0A0] mt-0.5">Plans update live on the public A3FITNESS website and registration form.</p>
+          <p className="text-xs text-[#9BA9BC] mt-0.5">Plans update live on the public A3FITNESS website and registration form.</p>
         </div>
         {!readOnly && (
           <button type="button" onClick={openCreate} className={btnPrimaryClass}>
@@ -110,31 +110,31 @@ export function MembershipsView({
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
         {plans.map((plan) => (
-          <div key={plan.id} className="flex flex-col rounded-xl border border-[#242424] bg-[#151515] p-5">
+          <div key={plan.id} className="flex flex-col rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <h2 className="font-display text-2xl font-bold text-white">{plan.name}</h2>
-                <p className="text-xs text-[#A0A0A0]">{plan.durationDays} days · {plan.active ? 'Published' : 'Hidden'}</p>
+                <p className="text-xs text-[#9BA9BC]">{plan.durationDays} days · {plan.active ? 'Published' : 'Hidden'}</p>
               </div>
               {!readOnly && (
                 <div className="flex items-center gap-1">
-                  <button type="button" onClick={() => openEdit(plan)} aria-label={`Edit ${plan.name}`} className="rounded p-1.5 text-[#A0A0A0] hover:bg-[#222] hover:text-white cursor-pointer">
+                  <button type="button" onClick={() => openEdit(plan)} aria-label={`Edit ${plan.name}`} className="rounded p-1.5 text-[#9BA9BC] hover:bg-[#222] hover:text-white cursor-pointer">
                     <Edit3 className="h-4 w-4" />
                   </button>
-                  <button type="button" onClick={() => handleDelete(plan)} aria-label={`Delete ${plan.name}`} className="rounded p-1.5 text-[#A0A0A0] hover:bg-red-500/20 hover:text-red-400 cursor-pointer">
+                  <button type="button" onClick={() => handleDelete(plan)} aria-label={`Delete ${plan.name}`} className="rounded p-1.5 text-[#9BA9BC] hover:bg-red-500/20 hover:text-red-400 cursor-pointer">
                     <Trash2 className="h-4 w-4" />
                   </button>
                 </div>
               )}
             </div>
 
-            <p className="mt-4 font-mono-num text-2xl font-semibold text-[#B7F536]">{formatINR(plan.price)}</p>
+            <p className="mt-4 font-mono-num text-2xl font-semibold text-[#7DD3FC]">{formatINR(plan.price)}</p>
             {plan.specialOffer && <p className="mt-1 text-xs text-[#fb923c]">{plan.specialOffer}</p>}
 
             <ul className="mt-4 flex-1 space-y-2 border-t border-[#222] pt-4 text-xs text-[#D0D0D0]">
               {plan.benefits.map((b, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <Check className="h-3.5 w-3.5 text-[#B7F536] shrink-0 mt-0.5" />
+                  <Check className="h-3.5 w-3.5 text-[#7DD3FC] shrink-0 mt-0.5" />
                   <span>{b}</span>
                 </li>
               ))}
@@ -144,14 +144,14 @@ export function MembershipsView({
       </div>
 
       {/* Renewal History */}
-      <div className="rounded-xl border border-[#242424] bg-[#151515] p-5">
+      <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5">
         <h2 className="text-sm font-semibold text-white mb-4">Subscription & Renewal History</h2>
         {renewalHistory.length === 0 ? (
-          <p className="text-xs text-[#A0A0A0]">No renewal records yet.</p>
+          <p className="text-xs text-[#9BA9BC]">No renewal records yet.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#242424] text-[#A0A0A0]">
+              <thead className="border-b border-[#1F2A3A] text-[#9BA9BC]">
                 <tr>
                   <th className="py-2.5 pr-4 font-medium">Action</th>
                   <th className="py-2.5 pr-4 font-medium">Plan</th>
@@ -160,15 +160,15 @@ export function MembershipsView({
                   <th className="py-2.5 font-medium text-right">Fee</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#202020]">
+              <tbody className="divide-y divide-[#192231]">
                 {renewalHistory.slice(0, 20).map((s) => (
                   <tr key={s.id}>
                     <td className="py-2.5 pr-4 font-medium text-white">{s.action}</td>
                     <td className="py-2.5 pr-4 text-[#D4D4D4]">{s.planName}</td>
-                    <td className="py-2.5 pr-4 font-mono-num text-[#A0A0A0]">
+                    <td className="py-2.5 pr-4 font-mono-num text-[#9BA9BC]">
                       {formatDisplayDate(s.startDate)} → {formatDisplayDate(s.expiryDate)}
                     </td>
-                    <td className="py-2.5 pr-4 text-[#A0A0A0]">{s.notes}</td>
+                    <td className="py-2.5 pr-4 text-[#9BA9BC]">{s.notes}</td>
                     <td className="py-2.5 text-right font-mono-num text-white">{formatINR(s.totalFee)}</td>
                   </tr>
                 ))}
@@ -244,17 +244,17 @@ export function ExpiringView({
     <div className="space-y-5 animate-fade-in">
       <div>
         <h1 className="font-display text-3xl font-bold text-white">Expiring & Expired Memberships</h1>
-        <p className="text-xs text-[#A0A0A0] mt-0.5">Copy phone numbers to follow up manually — no automated messages are ever sent.</p>
+        <p className="text-xs text-[#9BA9BC] mt-0.5">Copy phone numbers to follow up manually — no automated messages are ever sent.</p>
       </div>
 
-      <div className="flex flex-wrap gap-1.5 rounded-lg border border-[#242424] bg-[#151515] p-1 w-fit">
+      <div className="flex flex-wrap gap-1.5 rounded-lg border border-[#1F2A3A] bg-[#0E131B] p-1 w-fit">
         {tabs.map((t) => (
           <button
             key={t.id}
             type="button"
             onClick={() => setBucket(t.id)}
             className={`rounded-md px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-              bucket === t.id ? 'bg-[#B7F536] text-[#080808]' : 'text-[#A0A0A0] hover:text-white'
+              bucket === t.id ? 'bg-[#7DD3FC] text-[#05070B]' : 'text-[#9BA9BC] hover:text-white'
             }`}
           >
             {t.label}
@@ -267,13 +267,13 @@ export function ExpiringView({
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
           {currentList.map((m) => (
-            <div key={m.id} className="rounded-xl border border-[#242424] bg-[#151515] p-5 flex flex-col justify-between gap-4">
+            <div key={m.id} className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5 flex flex-col justify-between gap-4">
               <div className="flex items-start justify-between gap-3">
                 <button type="button" onClick={() => onOpenMember(m.id)} className="flex items-center gap-3 text-left cursor-pointer group">
                   <Avatar name={m.fullName} src={m.photoUrl} size="md" />
                   <div>
-                    <p className="font-semibold text-white group-hover:text-[#B7F536] transition-colors">{m.fullName}</p>
-                    <p className="text-xs text-[#A0A0A0]">{m.planName}</p>
+                    <p className="font-semibold text-white group-hover:text-[#7DD3FC] transition-colors">{m.fullName}</p>
+                    <p className="text-xs text-[#9BA9BC]">{m.planName}</p>
                   </div>
                 </button>
                 <span className={`font-mono-num text-xs font-semibold whitespace-nowrap ${m.remainingDays < 0 ? 'text-[#f87171]' : 'text-[#fb923c]'}`}>

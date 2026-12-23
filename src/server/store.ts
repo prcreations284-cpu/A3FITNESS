@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { createInitialSeedState, type DatabaseState } from './seed.ts';
+import { createInitialSeedState, INITIAL_WEBSITE_CONTENT, type DatabaseState } from './seed.ts';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'a3fitness-db.json');
@@ -22,6 +22,24 @@ export function loadStore(): DatabaseState {
       const raw = fs.readFileSync(DB_FILE, 'utf8');
       const parsed = JSON.parse(raw) as DatabaseState;
       if (parsed && Array.isArray(parsed.members) && Array.isArray(parsed.plans)) {
+        // Hydrate newly added website defaults without overwriting saved edits
+        parsed.website = {
+          ...INITIAL_WEBSITE_CONTENT,
+          ...(parsed.website || {}),
+          whatsappNumber: parsed.website?.whatsappNumber || INITIAL_WEBSITE_CONTENT.whatsappNumber,
+          promoBanner: {
+            ...INITIAL_WEBSITE_CONTENT.promoBanner,
+            ...(parsed.website?.promoBanner || {}),
+          },
+          sectionVisibility: {
+            ...INITIAL_WEBSITE_CONTENT.sectionVisibility,
+            ...(parsed.website?.sectionVisibility || {}),
+          },
+          socialLinks: {
+            ...INITIAL_WEBSITE_CONTENT.socialLinks,
+            ...(parsed.website?.socialLinks || {}),
+          },
+        };
         memoryState = parsed;
         return memoryState;
       }

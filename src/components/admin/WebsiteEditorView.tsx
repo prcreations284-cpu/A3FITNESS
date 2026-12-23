@@ -59,17 +59,17 @@ export function WebsiteEditorView({
 
   if (previewOpen) {
     return (
-      <div className="fixed inset-0 z-50 overflow-y-auto bg-[#080808]">
+      <div className="fixed inset-0 z-50 overflow-y-auto bg-[#05070B]">
         <PublicWebsite
           website={draft}
           plans={plans.filter((p) => p.active)}
           trainers={trainers}
           onOpenAuth={() => setPreviewOpen(false)}
           previewBanner={
-            <div className="sticky top-0 z-50 flex items-center justify-between gap-4 bg-[#B7F536] px-6 py-2.5 text-[#080808]">
+            <div className="sticky top-0 z-50 flex items-center justify-between gap-4 bg-[#7DD3FC] px-6 py-2.5 text-[#05070B]">
               <span className="text-xs font-semibold">Live Preview Mode — Changes are not published until you click Publish Changes.</span>
               <div className="flex items-center gap-2">
-                <button type="button" onClick={() => setPreviewOpen(false)} className="rounded-md bg-[#080808]/10 px-3 py-1 text-xs font-semibold hover:bg-[#080808]/20 cursor-pointer flex items-center gap-1">
+                <button type="button" onClick={() => setPreviewOpen(false)} className="rounded-md bg-[#05070B]/10 px-3 py-1 text-xs font-semibold hover:bg-[#05070B]/20 cursor-pointer flex items-center gap-1">
                   <X className="h-3.5 w-3.5" />
                   <span>Exit Preview</span>
                 </button>
@@ -79,7 +79,7 @@ export function WebsiteEditorView({
                     await handlePublish();
                     setPreviewOpen(false);
                   }}
-                  className="rounded-md bg-[#080808] px-3 py-1 text-xs font-semibold text-white cursor-pointer"
+                  className="rounded-md bg-[#05070B] px-3 py-1 text-xs font-semibold text-white cursor-pointer"
                 >
                   Publish Now
                 </button>
@@ -96,7 +96,7 @@ export function WebsiteEditorView({
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold text-white">Website Customisation Panel</h1>
-          <p className="text-xs text-[#A0A0A0] mt-0.5">Edit headlines, galleries, contact details, section visibility, and preview before publishing.</p>
+          <p className="text-xs text-[#9BA9BC] mt-0.5">Edit headlines, galleries, contact details, section visibility, and preview before publishing.</p>
         </div>
         <div className="flex items-center gap-2">
           <button type="button" onClick={() => setPreviewOpen(true)} className={btnSecondaryClass}>
@@ -112,7 +112,7 @@ export function WebsiteEditorView({
 
       {/* Hero & About */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="rounded-xl border border-[#242424] bg-[#151515] p-5 space-y-4">
+        <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5 space-y-4">
           <h2 className="text-sm font-semibold text-white">Hero Section</h2>
           <Field label="Homepage Heading">
             <input className={inputClass} value={draft.heroHeading} onChange={(e) => setDraft({ ...draft, heroHeading: e.target.value })} />
@@ -124,7 +124,7 @@ export function WebsiteEditorView({
             <textarea rows={3} className={inputClass} value={draft.heroSubheading} onChange={(e) => setDraft({ ...draft, heroSubheading: e.target.value })} />
           </Field>
           <div className="flex items-center gap-4">
-            <SafeImage src={draft.heroImageUrl} alt="Hero preview" className="h-16 w-28 rounded-lg object-cover border border-[#2c2c2c]" />
+            <SafeImage src={draft.heroImageUrl} alt="Hero preview" className="h-16 w-28 rounded-lg object-cover border border-[#243247]" />
             <label className={`${btnSecondaryClass} text-xs cursor-pointer`}>
               <Upload className="h-3.5 w-3.5" />
               <span>{uploading ? 'Uploading...' : 'Replace Hero Image'}</span>
@@ -133,7 +133,7 @@ export function WebsiteEditorView({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#242424] bg-[#151515] p-5 space-y-4">
+        <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5 space-y-4">
           <h2 className="text-sm font-semibold text-white">About & Contact Details</h2>
           <Field label="About Heading">
             <input className={inputClass} value={draft.aboutHeading} onChange={(e) => setDraft({ ...draft, aboutHeading: e.target.value })} />
@@ -141,9 +141,12 @@ export function WebsiteEditorView({
           <Field label="About Description">
             <textarea rows={3} className={inputClass} value={draft.aboutBody} onChange={(e) => setDraft({ ...draft, aboutBody: e.target.value })} />
           </Field>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Field label="Contact Phone">
               <input className={inputClass} value={draft.contactPhone} onChange={(e) => setDraft({ ...draft, contactPhone: e.target.value })} />
+            </Field>
+            <Field label="WhatsApp Join Number">
+              <input className={inputClass} value={draft.whatsappNumber || '+918210758776'} onChange={(e) => setDraft({ ...draft, whatsappNumber: e.target.value })} placeholder="+918210758776" />
             </Field>
             <Field label="Contact Email">
               <input className={inputClass} value={draft.contactEmail} onChange={(e) => setDraft({ ...draft, contactEmail: e.target.value })} />
@@ -157,7 +160,7 @@ export function WebsiteEditorView({
 
       {/* Location, Map & Socials */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <div className="rounded-xl border border-[#242424] bg-[#151515] p-5 space-y-4">
+        <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5 space-y-4">
           <h2 className="text-sm font-semibold text-white">Location & Google Maps</h2>
           <Field label="Street Address">
             <input className={inputClass} value={draft.address} onChange={(e) => setDraft({ ...draft, address: e.target.value })} />
@@ -178,7 +181,7 @@ export function WebsiteEditorView({
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#242424] bg-[#151515] p-5 space-y-4">
+        <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5 space-y-4">
           <h2 className="text-sm font-semibold text-white">Social Links, Footer & Section Visibility</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <Field label="Instagram URL">
@@ -195,10 +198,10 @@ export function WebsiteEditorView({
             <input className={inputClass} value={draft.footerText} onChange={(e) => setDraft({ ...draft, footerText: e.target.value })} />
           </Field>
           <div>
-            <p className="text-xs font-medium text-[#A0A0A0] mb-2">Visible Homepage Sections</p>
+            <p className="text-xs font-medium text-[#9BA9BC] mb-2">Visible Homepage Sections</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs text-[#D4D4D4]">
               {Object.entries(draft.sectionVisibility).map(([key, val]) => (
-                <label key={key} className="flex items-center gap-2 rounded-lg border border-[#262626] bg-[#101010] px-3 py-2 cursor-pointer capitalize">
+                <label key={key} className="flex items-center gap-2 rounded-lg border border-[#1F2A3A] bg-[#080C12] px-3 py-2 cursor-pointer capitalize">
                   <input
                     type="checkbox"
                     checked={val}
@@ -218,7 +221,7 @@ export function WebsiteEditorView({
       </div>
 
       {/* Galleries */}
-      <div className="rounded-xl border border-[#242424] bg-[#151515] p-5 space-y-4">
+      <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-semibold text-white">Client Transformations</h2>
           <button
@@ -247,10 +250,10 @@ export function WebsiteEditorView({
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {draft.transformations.map((tr, idx) => (
-            <div key={tr.id} className="rounded-lg border border-[#262626] bg-[#101010] p-3 space-y-2">
+            <div key={tr.id} className="rounded-lg border border-[#1F2A3A] bg-[#080C12] p-3 space-y-2">
               <div className="flex items-center gap-2">
                 <SafeImage src={tr.imageUrl} alt={tr.memberName} className="h-12 w-12 rounded object-cover" />
-                <label className="text-xs text-[#B7F536] hover:underline cursor-pointer">
+                <label className="text-xs text-[#7DD3FC] hover:underline cursor-pointer">
                   Replace Photo
                   <input
                     type="file"
