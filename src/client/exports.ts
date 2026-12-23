@@ -155,7 +155,7 @@ export function downloadPaymentReceiptPDF(params: {
   doc.setTextColor(210, 210, 210);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
-  doc.text(gymAddress || 'Level 2, Meridian Arcade, 100 Feet Road, Indiranagar, Bengaluru', m, 76);
+  doc.text(gymAddress || 'Chitrwani Chowk, Bhatta Bajar, HDFC Bank 4th Floor, Purnea, Bihar', m, 76);
   doc.text(gymPhone ? `Contact: ${gymPhone}` : 'Strength Club · Payment Receipt', m, 92);
 
   doc.setTextColor(255, 255, 255);

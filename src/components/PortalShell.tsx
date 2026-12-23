@@ -4,6 +4,7 @@ import {
   Bell,
   Clock,
   CreditCard,
+  FileText,
   Globe,
   Inbox,
   LayoutDashboard,
@@ -23,6 +24,7 @@ import {
 import type {
   ActivityLog,
   AuthUser,
+  BlogPost,
   CommunicationNote,
   DashboardResponse,
   DateFilterPreset,
@@ -46,6 +48,7 @@ import { ExpensesView, PaymentsView } from './admin/FinanceView';
 import { EnquiriesView, TrainersView } from './admin/OperationsView';
 import { ManualCommunicationView, NotificationsView } from './admin/CommsNotificationsView';
 import { WebsiteEditorView } from './admin/WebsiteEditorView';
+import { BlogManagerView } from './admin/BlogManagerView';
 import { PromoControlView } from './admin/PromoControlView';
 import { ReportsView, SettingsView } from './admin/ReportsAndSettingsView';
 
@@ -61,6 +64,7 @@ type SectionId =
   | 'trainers'
   | 'notifications'
   | 'communications'
+  | 'blog'
   | 'website'
   | 'reports'
   | 'settings';
@@ -69,11 +73,13 @@ export function PortalShell({
   user,
   onLogout,
   onViewPublicSite,
+  onOpenPublicBlog,
   onWebsiteUpdated,
 }: {
   user: AuthUser;
   onLogout: () => void;
   onViewPublicSite: () => void;
+  onOpenPublicBlog?: (post: BlogPost) => void;
   onWebsiteUpdated: (w: WebsiteContent) => void;
 }) {
   const readOnly = user.role === 'owner';
@@ -107,6 +113,7 @@ export function PortalShell({
   const [unreadCount, setUnreadCount] = useState(0);
   const [activityLogs, setActivityLogs] = useState<ActivityLog[]>([]);
   const [commNotes, setCommNotes] = useState<CommunicationNote[]>([]);
+  const [blogs, setBlogs] = useState<BlogPost[]>([]);
   const [website, setWebsite] = useState<WebsiteContent | null>(null);
 
   const showToast = useCallback((msg: string, tone: 'ok' | 'err' = 'ok') => {
@@ -132,7 +139,7 @@ export function PortalShell({
 
   const loadAll = useCallback(async () => {
     try {
-      const [mRes, plRes, payRes, expRes, trRes, enqRes, nRes, cRes, wRes] = await Promise.all([
+      const [mRes, plRes, payRes, expRes, trRes, enqRes, nRes, cRes, wRes, bRes] = await Promise.all([
         apiRequest<{ members: EnrichedMember[] }>('/api/members'),
         apiRequest<{ plans: MembershipPlan[]; renewalHistory: SubscriptionHistoryEntry[] }>('/api/plans'),
         apiRequest<{ summary: PaymentDashboardSummary; payments: Payment[]; pendingMembers: EnrichedMember[] }>('/api/payments'),
@@ -142,6 +149,7 @@ export function PortalShell({
         apiRequest<{ notifications: NotificationItem[]; unreadCount: number; activityLogs: ActivityLog[] }>('/api/notifications'),
         apiRequest<{ notes: CommunicationNote[] }>('/api/communications'),
         apiRequest<{ website: WebsiteContent }>('/api/website'),
+        apiRequest<{ blogs: BlogPost[] }>('/api/blogs').catch(() => ({ blogs: [] as BlogPost[] })),
       ]);
       setMembers(mRes.members);
       setPlans(plRes.plans);
@@ -157,6 +165,7 @@ export function PortalShell({
       setActivityLogs(nRes.activityLogs);
       setCommNotes(cRes.notes);
       setWebsite(wRes.website);
+      setBlogs(bRes.blogs || []);
     } catch (err: any) {
       showToast(err?.message || 'Failed to sync gym records.', 'err');
     }
@@ -212,6 +221,7 @@ export function PortalShell({
     { id: 'communications', label: 'Manual Contact', icon: Phone },
     { id: 'notifications', label: 'Notifications', icon: Bell, badge: unreadCount },
     { id: 'reports', label: 'Reports', icon: BarChart3 },
+    { id: 'blog', label: 'Blog & SEO', icon: FileText, agencyOnly: true },
     { id: 'website', label: 'Website Editor', icon: Globe, agencyOnly: true },
     { id: 'settings', label: 'Access & Settings', icon: Settings, agencyOnly: true },
   ];
@@ -493,10 +503,23 @@ export function PortalShell({
             />
           )}
 
+          {section === 'blog' && !readOnly && (
+            <BlogManagerView
+              blogs={blogs}
+              onRefresh={refreshAll}
+              onOpenPublicBlog={(post) => {
+                if (onOpenPublicBlog) onOpenPublicBlog(post);
+                else window.open(`/blog/${encodeURIComponent(post.slug)}`, '_self');
+              }}
+              onToast={showToast}
+            />
+          )}
+
           {section === 'website' && !readOnly && website && (
             <WebsiteEditorView
               initialWebsite={website}
               plans={plans}
+              blogs={blogs}
               trainers={trainers.map((t) => ({
                 id: t.id,
                 fullName: t.fullName,

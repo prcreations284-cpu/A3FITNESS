@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { createInitialSeedState, INITIAL_WEBSITE_CONTENT, type DatabaseState } from './seed.ts';
+import { createInitialSeedState, INITIAL_SEO_BLOGS, INITIAL_WEBSITE_CONTENT, type DatabaseState } from './seed.ts';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const DB_FILE = path.join(DATA_DIR, 'a3fitness-db.json');
@@ -40,6 +40,9 @@ export function loadStore(): DatabaseState {
             ...(parsed.website?.socialLinks || {}),
           },
         };
+        if (!Array.isArray(parsed.blogs)) {
+          parsed.blogs = INITIAL_SEO_BLOGS.map((b) => ({ ...b }));
+        }
         memoryState = parsed;
         return memoryState;
       }

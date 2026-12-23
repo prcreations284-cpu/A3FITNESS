@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowRight, Check, Copy, MessageCircle, Tag, Timer, X } from 'lucide-react';
 import type { PromoScreenConfig } from '../shared/types';
 import { buildWhatsAppJoinUrl, computeCountdownParts } from '../shared/calculations';
@@ -241,10 +242,10 @@ export function PromoScreen({
             )}
 
             {showOfferDetails && promo.highlightPoints.length > 0 && (
-              <ul className="grid grid-cols-1 sm:grid-cols-3 gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm text-white/90">
+              <ul className="flex flex-wrap gap-x-6 gap-y-2 pt-1 text-xs sm:text-sm text-white/90">
                 {promo.highlightPoints.slice(0, 6).map((pt, i) => (
-                  <li key={i} className="flex items-start gap-2">
-                    <Check className="h-4 w-4 shrink-0 text-[#7DD3FC] mt-0.5" />
+                  <li key={i} className="flex items-center gap-2">
+                    <Check className="h-4 w-4 shrink-0 text-[#7DD3FC]" />
                     <span>{pt}</span>
                   </li>
                 ))}
@@ -308,9 +309,10 @@ export function PromoScreen({
   );
 
   if (variant === 'popup') {
-    return (
+    if (typeof document === 'undefined') return null;
+    return createPortal(
       <div
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
         role="dialog"
         aria-modal="true"
         aria-label={promo.headline || 'A3FITNESS Offer'}
@@ -318,8 +320,9 @@ export function PromoScreen({
           if (e.target === e.currentTarget) onClose?.();
         }}
       >
-        <div className="w-full max-w-4xl animate-fade-in">{cardBody}</div>
-      </div>
+        <div className="my-auto w-full max-w-4xl animate-fade-in">{cardBody}</div>
+      </div>,
+      document.body,
     );
   }
 

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Eye, Plus, Save, Trash2, Upload, X } from 'lucide-react';
-import type { MembershipPlan, WebsiteContent } from '../../shared/types';
+import type { BlogPost, MembershipPlan, WebsiteContent } from '../../shared/types';
 import { apiRequest, uploadImageFile } from '../../client/api';
 import { PublicWebsite } from '../PublicWebsite';
 import { btnPrimaryClass, btnSecondaryClass, Field, inputClass, SafeImage } from '../ui';
@@ -9,12 +10,14 @@ export function WebsiteEditorView({
   initialWebsite,
   plans,
   trainers,
+  blogs = [],
   onPublished,
   onToast,
 }: {
   initialWebsite: WebsiteContent;
   plans: MembershipPlan[];
   trainers: { id: string; fullName: string; photoUrl: string; specialisation: string; notes: string }[];
+  blogs?: BlogPost[];
   onPublished: (w: WebsiteContent) => void;
   onToast: (msg: string, tone?: 'ok' | 'err') => void;
 }) {
@@ -23,9 +26,23 @@ export function WebsiteEditorView({
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     setDraft(initialWebsite);
   }, [initialWebsite]);
+
+  useEffect(() => {
+    if (!previewOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPreviewOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [previewOpen]);
 
   const handleUpload = async (file: File | undefined, cb: (url: string) => void) => {
     if (!file) return;
@@ -57,39 +74,42 @@ export function WebsiteEditorView({
     }
   };
 
-  if (previewOpen) {
-    return (
-      <div className="fixed inset-0 z-50 overflow-y-auto bg-[#05070B]">
-        <PublicWebsite
-          website={draft}
-          plans={plans.filter((p) => p.active)}
-          trainers={trainers}
-          onOpenAuth={() => setPreviewOpen(false)}
-          previewBanner={
-            <div className="sticky top-0 z-50 flex items-center justify-between gap-4 bg-[#7DD3FC] px-6 py-2.5 text-[#05070B]">
-              <span className="text-xs font-semibold">Live Preview Mode — Changes are not published until you click Publish Changes.</span>
-              <div className="flex items-center gap-2">
-                <button type="button" onClick={() => setPreviewOpen(false)} className="rounded-md bg-[#05070B]/10 px-3 py-1 text-xs font-semibold hover:bg-[#05070B]/20 cursor-pointer flex items-center gap-1">
-                  <X className="h-3.5 w-3.5" />
-                  <span>Exit Preview</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    await handlePublish();
-                    setPreviewOpen(false);
-                  }}
-                  className="rounded-md bg-[#05070B] px-3 py-1 text-xs font-semibold text-white cursor-pointer"
-                >
-                  Publish Now
-                </button>
-              </div>
-            </div>
-          }
-        />
-      </div>
-    );
-  }
+  const previewOverlay =
+    previewOpen && typeof document !== 'undefined'
+      ? createPortal(
+          <div className="fixed inset-0 z-[100] overflow-y-auto bg-[#05070B]">
+            <PublicWebsite
+              website={draft}
+              plans={plans.filter((p) => p.active)}
+              trainers={trainers}
+              blogs={blogs.filter((b) => b.status === 'published')}
+              onOpenAuth={() => setPreviewOpen(false)}
+              previewBanner={
+                <div className="sticky top-0 z-50 flex flex-wrap items-center justify-between gap-4 bg-[#7DD3FC] px-6 py-2.5 text-[#05070B]">
+                  <span className="text-xs font-semibold">Live Preview Mode — Changes are not published until you click Publish Changes.</span>
+                  <div className="flex items-center gap-2">
+                    <button type="button" onClick={() => setPreviewOpen(false)} className="rounded-md bg-[#05070B]/10 px-3 py-1 text-xs font-semibold hover:bg-[#05070B]/20 cursor-pointer flex items-center gap-1">
+                      <X className="h-3.5 w-3.5" />
+                      <span>Exit Preview</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await handlePublish();
+                        setPreviewOpen(false);
+                      }}
+                      className="rounded-md bg-[#05070B] px-3 py-1 text-xs font-semibold text-white cursor-pointer"
+                    >
+                      Publish Now
+                    </button>
+                  </div>
+                </div>
+              }
+            />
+          </div>,
+          document.body,
+        )
+      : null;
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -300,6 +320,8 @@ export function WebsiteEditorView({
           ))}
         </div>
       </div>
+
+      {previewOverlay}
     </div>
   );
 }

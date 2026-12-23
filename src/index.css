@@ -77,7 +77,7 @@
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
@@ -93,7 +93,7 @@
 }
 
 .animate-fade-in {
-  animation: fadeSlideUp 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeSlideUp 280ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
 .animate-promo-glow {

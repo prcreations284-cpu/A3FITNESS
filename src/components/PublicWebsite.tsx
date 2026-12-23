@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
+  Calendar,
   Check,
+  ChevronDown,
   Clock,
   ExternalLink,
   Instagram,
@@ -16,8 +18,9 @@ import {
   Youtube,
   Facebook,
 } from 'lucide-react';
-import type { MembershipPlan, PromoScreenConfig, WebsiteContent } from '../shared/types';
+import type { BlogPost, MembershipPlan, PromoScreenConfig, WebsiteContent } from '../shared/types';
 import { buildWhatsAppJoinUrl, formatINR } from '../shared/calculations';
+import { buildFaqItems } from '../shared/seo';
 import { apiRequest } from '../client/api';
 import { PromoScreen } from './PromoScreen';
 import { btnPrimaryClass, btnSecondaryClass, btnWhiteClass, Field, inputClass, SafeImage } from './ui';
@@ -34,17 +37,22 @@ export function PublicWebsite({
   website,
   plans,
   trainers,
+  blogs = [],
+  onOpenBlog,
   onOpenAuth,
   previewBanner,
 }: {
   website: WebsiteContent;
   plans: MembershipPlan[];
   trainers: PublicTrainer[];
+  blogs?: BlogPost[];
+  onOpenBlog?: (post: BlogPost) => void;
   onOpenAuth: (mode?: 'agency_admin' | 'owner') => void;
   previewBanner?: React.ReactNode;
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [galleryTab, setGalleryTab] = useState<'all' | 'interior' | 'equipment'>('all');
+  const [blogCategory, setBlogCategory] = useState<string>('All');
   const [selectedPlanId, setSelectedPlanId] = useState<string>(plans[1]?.id || plans[0]?.id || '');
   const [popupDismissed, setPopupDismissed] = useState(false);
 
@@ -74,6 +82,11 @@ export function PublicWebsite({
     ...website.interiorGallery.map((g) => ({ ...g, category: 'interior' as const })),
     ...website.equipmentGallery.map((g) => ({ ...g, category: 'equipment' as const })),
   ].filter((item) => galleryTab === 'all' || item.category === galleryTab);
+
+  const showBlogSection = website.sectionVisibility.blog !== false && blogs.length > 0;
+  const blogCategories = ['All', ...Array.from(new Set(blogs.map((b) => b.category).filter(Boolean)))];
+  const visibleBlogs = blogs.filter((b) => blogCategory === 'All' || b.category === blogCategory);
+  const faqItems = buildFaqItems(website, plans);
 
   const scrollTo = (id: string) => {
     setMobileMenuOpen(false);
@@ -176,6 +189,11 @@ export function PublicWebsite({
                 Memberships
               </button>
             )}
+            {showBlogSection && (
+              <button type="button" onClick={() => scrollTo('blog')} className="hover:text-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer">
+                Blog
+              </button>
+            )}
             {website.sectionVisibility.location && (
               <button type="button" onClick={() => scrollTo('location')} className="hover:text-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer">
                 Contact
@@ -216,6 +234,9 @@ export function PublicWebsite({
             {website.sectionVisibility.memberships && (
               <button type="button" onClick={() => scrollTo('memberships')} className="block w-full text-left text-sm text-[#D6E2F0] py-1.5">Memberships</button>
             )}
+            {showBlogSection && (
+              <button type="button" onClick={() => scrollTo('blog')} className="block w-full text-left text-sm text-[#D6E2F0] py-1.5">Blog</button>
+            )}
             {website.sectionVisibility.location && (
               <button type="button" onClick={() => scrollTo('location')} className="block w-full text-left text-sm text-[#D6E2F0] py-1.5">Contact</button>
             )}
@@ -248,7 +269,7 @@ export function PublicWebsite({
       <section className="relative min-h-[76vh] flex items-end overflow-hidden border-b border-[#1A2434]">
         <SafeImage
           src={website.heroImageUrl}
-          alt="A3FITNESS main strength training floor"
+          alt="A3FITNESS gym strength training floor at Chitrwani Chowk, Bhatta Bajar, Purnea"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
@@ -263,7 +284,7 @@ export function PublicWebsite({
         <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-16 pt-28 md:pb-24">
           <div className="max-w-2xl animate-fade-in">
             <p className="text-xs font-medium text-[#7DD3FC] tracking-wide mb-3">
-              {website.city} · Open 7 Days
+              {website.city} · Mon–Sat: 6:00 AM – 9:00 PM
             </p>
             <h1
               className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[0.98] tracking-tight text-white"
@@ -343,8 +364,8 @@ export function PublicWebsite({
             <p className="mt-1 text-xs text-[#9BA9BC]">Max Urethane Dumbbells</p>
           </div>
           <div className="px-6 py-7">
-            <p className="font-mono-num text-2xl font-semibold text-white">17 hrs</p>
-            <p className="mt-1 text-xs text-[#9BA9BC]">Weekday Floor Availability</p>
+            <p className="font-mono-num text-2xl font-semibold text-white">15 hrs</p>
+            <p className="mt-1 text-xs text-[#9BA9BC]">Mon–Sat Floor Availability</p>
           </div>
           <div className="px-6 py-7">
             <p className="font-mono-num text-2xl font-semibold text-[#7DD3FC]">
@@ -543,7 +564,7 @@ export function PublicWebsite({
             <div className="lg:col-span-6 overflow-hidden rounded-xl border border-[#1F2A3A] min-h-[300px]">
               <SafeImage
                 src={website.interiorGallery[0]?.imageUrl || website.heroImageUrl}
-                alt="A3FITNESS training room interior"
+                alt="A3FITNESS gym interior and workout floor in Purnea (Purnia), Bihar"
                 className="h-full w-full object-cover"
               />
             </div>
@@ -563,8 +584,10 @@ export function PublicWebsite({
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
-              {plans.map((plan, idx) => {
-                const featured = idx === 1 || plan.durationDays === 365;
+              {plans.map((plan) => {
+                const featured = plan.durationDays === 180 || plan.durationDays === 365;
+                const wasMatch = plan.specialOffer?.match(/Was\s*₹([\d,]+)/i);
+                const originalPriceLabel = wasMatch ? `₹${wasMatch[1]}` : null;
                 const planWaUrl = buildWhatsAppJoinUrl(
                   whatsappNumber,
                   `Hi A3FITNESS! I want to join the ${plan.name} plan (${formatINR(plan.price)} for ${plan.durationDays} days). Please guide me with registration.`,
@@ -578,25 +601,32 @@ export function PublicWebsite({
                         : 'border-[#1F2A3A] bg-[#0E131B] hover:border-[#7DD3FC]/40'
                     }`}
                   >
-                    <div className="min-h-[20px]">
+                    <div className="min-h-[34px] flex items-end">
                       {plan.specialOffer ? (
-                        <p className="text-xs font-medium text-[#7DD3FC]">{plan.specialOffer}</p>
+                        <p className="text-xs font-medium text-[#7DD3FC] leading-snug">{plan.specialOffer}</p>
                       ) : (
                         <p className="text-xs text-[#9BA9BC]">{plan.durationDays} days access</p>
                       )}
                     </div>
                     <h3 className="mt-2 font-display text-2xl font-bold text-white">{plan.name}</h3>
                     <div className="mt-4 pb-5 border-b border-[#1F2A3A]">
-                      <span className="font-mono-num text-3xl font-semibold text-white">
-                        {formatINR(plan.price)}
-                      </span>
-                      <span className="ml-2 text-xs text-[#9BA9BC]">/ {plan.durationDays} days</span>
+                      <div className="flex flex-wrap items-baseline gap-2">
+                        <span className="font-mono-num text-3xl font-semibold text-white">
+                          {formatINR(plan.price)}
+                        </span>
+                        {originalPriceLabel && (
+                          <span className="font-mono-num text-base text-[#64748B] line-through">
+                            {originalPriceLabel}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1 text-xs text-[#9BA9BC]">For {plan.durationDays} days</p>
                     </div>
 
-                    <ul className="mt-5 flex-1 space-y-2.5 text-sm text-[#D6E2F0]">
+                    <ul className="mt-5 flex-1 space-y-2 text-xs sm:text-[13px] leading-snug text-[#D6E2F0]">
                       {plan.benefits.map((b, i) => (
-                        <li key={i} className="flex items-start gap-2.5">
-                          <Check className="h-4 w-4 shrink-0 text-[#7DD3FC] mt-0.5" />
+                        <li key={i} className="flex items-start gap-2">
+                          <Check className="h-3.5 w-3.5 shrink-0 text-[#7DD3FC] mt-0.5" />
                           <span>{b}</span>
                         </li>
                       ))}
@@ -851,6 +881,133 @@ export function PublicWebsite({
         </div>
       </section>
 
+      {/* BLOG & FITNESS GUIDES (SEO + LOCAL CONTENT) */}
+      {showBlogSection && (
+        <section id="blog" className="border-t border-[#1A2434] bg-[#0B0F16] py-20 lg:py-24">
+          <div className="mx-auto max-w-7xl px-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div className="max-w-xl">
+                <p className="text-xs font-medium text-[#7DD3FC] mb-2">A3FITNESS Blog & Local Updates</p>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+                  Fitness Guides for Purnea & Purnia
+                </h2>
+                <p className="mt-2 text-sm text-[#9BA9BC]">
+                  Practical strength training tips, fat-loss advice, diet guidance, and updates from our club at Chitrwani Chowk, Bhatta Bajar.
+                </p>
+              </div>
+
+              {blogCategories.length > 2 && (
+                <div className="flex flex-wrap items-center gap-1 rounded-lg border border-[#1F2A3A] bg-[#0E131B] p-1 self-start">
+                  {blogCategories.map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setBlogCategory(cat)}
+                      className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        blogCategory === cat
+                          ? 'bg-[#7DD3FC] text-[#05070B] font-semibold'
+                          : 'text-[#9BA9BC] hover:text-white'
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {visibleBlogs.map((post) => {
+                const dateLabel = post.publishedAt
+                  ? new Date(post.publishedAt).toLocaleDateString('en-IN', {
+                      day: 'numeric',
+                      month: 'short',
+                      year: 'numeric',
+                    })
+                  : '';
+                return (
+                  <article
+                    key={post.id}
+                    className="group flex flex-col overflow-hidden rounded-xl border border-[#1F2A3A] bg-[#0E131B] transition-colors hover:border-[#7DD3FC]/50"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => onOpenBlog?.(post)}
+                      className="text-left flex flex-col flex-1 cursor-pointer"
+                    >
+                      <div className="aspect-[16/10] w-full overflow-hidden bg-[#080C12]">
+                        <SafeImage
+                          src={post.coverImageUrl}
+                          alt={`${post.title} — A3FITNESS Purnea`}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          fallbackLabel={post.category}
+                        />
+                      </div>
+                      <div className="p-5 flex-1 flex flex-col">
+                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
+                          <span className="font-medium text-[#7DD3FC]">{post.category}</span>
+                          {dateLabel && (
+                            <>
+                              <span className="text-[#334155]" aria-hidden="true">·</span>
+                              <span className="inline-flex items-center gap-1 text-[#9BA9BC]">
+                                <Calendar className="h-3 w-3" />
+                                {dateLabel}
+                              </span>
+                            </>
+                          )}
+                          <span className="text-[#334155]" aria-hidden="true">·</span>
+                          <span className="text-[#9BA9BC]">{post.readTimeMinutes || 1} min read</span>
+                        </div>
+                        <h3 className="mt-2.5 font-display text-xl font-bold leading-snug text-white group-hover:text-[#7DD3FC] transition-colors">
+                          {post.title}
+                        </h3>
+                        <p className="mt-2 text-xs sm:text-sm text-[#9BA9BC] leading-relaxed line-clamp-3 flex-1">
+                          {post.excerpt}
+                        </p>
+                        <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-white group-hover:text-[#7DD3FC] transition-colors">
+                          <span>Read Full Guide</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </span>
+                      </div>
+                    </button>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* LOCAL SEO FAQ ACCORDION */}
+      <section id="faq" className="mx-auto max-w-4xl px-6 py-20 lg:py-24">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <p className="text-xs font-medium text-[#7DD3FC] mb-2">Questions & Answers</p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Frequently Asked Questions
+          </h2>
+          <p className="mt-2 text-sm text-[#9BA9BC]">
+            Everything to know before visiting A3FITNESS at Chitrwani Chowk, Bhatta Bajar, Purnea (Purnia).
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          {faqItems.map((item, idx) => (
+            <details
+              key={idx}
+              className="group rounded-xl border border-[#1F2A3A] bg-[#0E131B] transition-colors open:border-[#7DD3FC]/40"
+            >
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-sm sm:text-base font-medium text-white hover:text-[#7DD3FC] transition-colors">
+                <span>{item.question}</span>
+                <ChevronDown className="h-4 w-4 shrink-0 text-[#7DD3FC] transition-transform duration-200 group-open:rotate-180" />
+              </summary>
+              <div className="px-5 pb-5 pt-1 text-xs sm:text-sm leading-relaxed text-[#B8C6D8] border-t border-[#1A2434]/70">
+                {item.answer}
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+
       {/* LOCATION & GOOGLE MAPS */}
       {website.sectionVisibility.location && (
         <section id="location" className="border-t border-[#1A2434] bg-[#0B0F16] py-20 lg:py-24">
@@ -936,6 +1093,7 @@ export function PublicWebsite({
                   </div>
                   <p className="mt-4 font-display text-2xl font-bold text-white">A3FITNESS Club</p>
                   <p className="mt-1 text-sm text-[#B8C6D8] max-w-md">{website.address}</p>
+                  <p className="mt-0.5 text-xs text-[#9BA9BC]">{website.city}</p>
                 </div>
 
                 <div className="relative z-10 flex justify-center">

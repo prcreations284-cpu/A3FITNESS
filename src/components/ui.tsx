@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Check, Copy, Dumbbell, X } from 'lucide-react';
 import type { MembershipStatus, PaymentRecordStatus } from '../shared/types';
 
@@ -171,10 +172,25 @@ export function Modal({
   children: React.ReactNode;
   maxWidth?: string;
 }) {
-  if (!open) return null;
-  return (
+  useEffect(() => {
+    if (!open) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open, onClose]);
+
+  if (!open || typeof document === 'undefined') return null;
+
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 sm:p-6 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -183,7 +199,7 @@ export function Modal({
       }}
     >
       <div
-        className={`relative w-full ${maxWidth} max-h-[90vh] flex flex-col rounded-xl bg-[#0E131B] border border-[#1F2A3A] shadow-2xl animate-fade-in`}
+        className={`relative my-auto w-full ${maxWidth} max-h-[90vh] flex flex-col rounded-xl bg-[#0E131B] border border-[#1F2A3A] shadow-2xl animate-fade-in`}
       >
         <div className="flex items-start justify-between gap-4 border-b border-[#1F2A3A] px-6 py-4 shrink-0">
           <div>
@@ -201,7 +217,8 @@ export function Modal({
         </div>
         <div className="overflow-y-auto px-6 py-5">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

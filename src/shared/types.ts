@@ -255,6 +255,25 @@ export interface PromoScreenConfig {
   ctaAction: 'register' | 'whatsapp' | 'plans';
 }
 
+export interface BlogPost {
+  id: string;
+  title: string;
+  slug: string;
+  excerpt: string;
+  content: string;
+  coverImageUrl: string;
+  authorName: string;
+  category: string;
+  tags: string[];
+  seoTitle: string;
+  seoDescription: string;
+  readTimeMinutes: number;
+  status: 'published' | 'draft';
+  publishedAt: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface WebsiteContent {
   heroHeading: string;
   tagline: string;
@@ -288,6 +307,7 @@ export interface WebsiteContent {
     trainers: boolean;
     about: boolean;
     memberships: boolean;
+    blog: boolean;
     location: boolean;
   };
   promoBanner: PromoScreenConfig;

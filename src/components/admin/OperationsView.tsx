@@ -123,55 +123,70 @@ export function TrainersView({
         )}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        {trainers.map((t) => (
-          <div key={t.id} className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5 space-y-4">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex items-center gap-4">
-                <Avatar name={t.fullName} src={t.photoUrl} size="lg" />
-                <div>
-                  <p className="text-xs font-medium text-[#7DD3FC]">{t.specialisation}</p>
-                  <h2 className="text-lg font-semibold text-white">{t.fullName}</h2>
-                  <p className="text-xs text-[#9BA9BC] font-mono-num">{t.phone} · {t.email}</p>
+      {trainers.length === 0 ? (
+        <EmptyState
+          title="No trainers added yet"
+          description="Add your coaching staff to assign members and display trainers on the public website."
+          action={
+            !readOnly ? (
+              <button type="button" onClick={openCreate} className={btnPrimaryClass}>
+                <Plus className="h-4 w-4" />
+                <span>Add Trainer</span>
+              </button>
+            ) : undefined
+          }
+        />
+      ) : (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          {trainers.map((t) => (
+            <div key={t.id} className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-5 space-y-4">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <Avatar name={t.fullName} src={t.photoUrl} size="lg" />
+                  <div>
+                    <p className="text-xs font-medium text-[#7DD3FC]">{t.specialisation}</p>
+                    <h2 className="text-lg font-semibold text-white">{t.fullName}</h2>
+                    <p className="text-xs text-[#9BA9BC] font-mono-num">{t.phone} · {t.email}</p>
+                  </div>
                 </div>
+                {!readOnly && (
+                  <div className="flex gap-1">
+                    <button type="button" onClick={() => openEdit(t)} aria-label={`Edit ${t.fullName}`} className="rounded p-1.5 text-[#9BA9BC] hover:bg-[#222] hover:text-white cursor-pointer"><Edit3 className="h-4 w-4" /></button>
+                    <button type="button" onClick={() => handleDelete(t)} aria-label={`Delete ${t.fullName}`} className="rounded p-1.5 text-[#9BA9BC] hover:bg-red-500/20 hover:text-red-400 cursor-pointer"><Trash2 className="h-4 w-4" /></button>
+                  </div>
+                )}
               </div>
-              {!readOnly && (
-                <div className="flex gap-1">
-                  <button type="button" onClick={() => openEdit(t)} aria-label={`Edit ${t.fullName}`} className="rounded p-1.5 text-[#9BA9BC] hover:bg-[#222] hover:text-white cursor-pointer"><Edit3 className="h-4 w-4" /></button>
-                  <button type="button" onClick={() => handleDelete(t)} aria-label={`Delete ${t.fullName}`} className="rounded p-1.5 text-[#9BA9BC] hover:bg-red-500/20 hover:text-red-400 cursor-pointer"><Trash2 className="h-4 w-4" /></button>
-                </div>
-              )}
-            </div>
 
-            <div className="grid grid-cols-3 gap-3 border-y border-[#222] py-3 text-xs">
-              <div><span className="text-[#888] block">Joined</span><span className="font-mono-num text-white">{formatDisplayDate(t.joiningDate)}</span></div>
-              <div><span className="text-[#888] block">Salary</span><span className="font-mono-num text-white">{formatINR(t.salary)}/mo</span></div>
-              <div><span className="text-[#888] block">Assigned</span><span className="font-mono-num text-[#7DD3FC]">{t.assignedMembers.length} ({t.activeMemberCount} active)</span></div>
-            </div>
+              <div className="grid grid-cols-3 gap-3 border-y border-[#222] py-3 text-xs">
+                <div><span className="text-[#888] block">Joined</span><span className="font-mono-num text-white">{formatDisplayDate(t.joiningDate)}</span></div>
+                <div><span className="text-[#888] block">Salary</span><span className="font-mono-num text-white">{formatINR(t.salary)}/mo</span></div>
+                <div><span className="text-[#888] block">Assigned</span><span className="font-mono-num text-[#7DD3FC]">{t.assignedMembers.length} ({t.activeMemberCount} active)</span></div>
+              </div>
 
-            <div>
-              <p className="text-xs font-medium text-[#9BA9BC] mb-2">Trainer-wise Member List</p>
-              {t.assignedMembers.length === 0 ? (
-                <p className="text-xs text-[#666]">No members assigned yet.</p>
-              ) : (
-                <div className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
-                  {t.assignedMembers.map((m) => (
-                    <button
-                      key={m.id}
-                      type="button"
-                      onClick={() => onOpenMember(m.id)}
-                      className="w-full flex items-center justify-between rounded-lg bg-[#080C12] hover:bg-[#1A2434] px-3 py-2 text-xs text-left cursor-pointer"
-                    >
-                      <span className="text-white font-medium">{m.fullName} <span className="font-mono-num text-[#777]">({m.memberCode})</span></span>
-                      <StatusText status={m.status} />
-                    </button>
-                  ))}
-                </div>
-              )}
+              <div>
+                <p className="text-xs font-medium text-[#9BA9BC] mb-2">Trainer-wise Member List</p>
+                {t.assignedMembers.length === 0 ? (
+                  <p className="text-xs text-[#666]">No members assigned yet.</p>
+                ) : (
+                  <div className="space-y-1.5 max-h-40 overflow-y-auto pr-1">
+                    {t.assignedMembers.map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => onOpenMember(m.id)}
+                        className="w-full flex items-center justify-between rounded-lg bg-[#080C12] hover:bg-[#1A2434] px-3 py-2 text-xs text-left cursor-pointer"
+                      >
+                        <span className="text-white font-medium">{m.fullName} <span className="font-mono-num text-[#777]">({m.memberCode})</span></span>
+                        <StatusText status={m.status} />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
 
       <Modal open={modalOpen} title={editingId ? 'Edit Trainer' : 'Add Trainer'} onClose={() => setModalOpen(false)} maxWidth="max-w-lg">
         <form onSubmit={handleSave} className="space-y-4">

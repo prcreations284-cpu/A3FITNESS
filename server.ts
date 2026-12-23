@@ -20,11 +20,23 @@ import {
 } from './src/shared/calculations.ts';
 import type {
   ActivityLog,
+  BlogPost,
   DateFilterPreset,
   ExpenseCategory,
   NotificationItem,
   PaymentMethod,
 } from './src/shared/types.ts';
+import {
+  buildBlogPostingJsonLd,
+  buildGymJsonLd,
+  buildRobotsTxt,
+  buildSitemapXml,
+  escapeHtml,
+  estimateReadTime,
+  safeJsonLd,
+  slugifyTitle,
+  toAbsoluteUrl,
+} from './src/shared/seo.ts';
 import {
   createSession,
   ensureEnvUser,
@@ -85,6 +97,111 @@ function safeUrl(val: string | undefined): string {
     return '';
   }
   return '';
+}
+
+const blogPostSchema = z.object({
+  title: z.string().trim().min(3).max(160),
+  slug: z.string().trim().max(120).optional(),
+  excerpt: z.string().trim().min(10).max(400),
+  content: z.string().trim().min(20).max(20000),
+  coverImageUrl: z.string().trim().max(500).optional(),
+  authorName: z.string().trim().max(80).optional(),
+  category: z.string().trim().max(50).optional(),
+  tags: z.array(z.string().trim().max(40)).max(12).optional(),
+  seoTitle: z.string().trim().max(120).optional(),
+  seoDescription: z.string().trim().max(260).optional(),
+  status: z.enum(['published', 'draft']).default('published'),
+});
+
+function resolveBaseUrl(req: express.Request): string {
+  const configured = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
+  if (configured && /^https?:\/\//i.test(configured)) return configured;
+  const host = req.get('x-forwarded-host') || req.get('host') || `localhost:${PORT}`;
+  const proto = req.get('x-forwarded-proto') || req.protocol || 'http';
+  return `${proto}://${host}`.replace(/\/+$/, '');
+}
+
+function buildUniqueBlogSlug(state: DatabaseState, desired: string, excludeId?: string): string {
+  const base = slugifyTitle(desired);
+  let candidate = base;
+  let n = 2;
+  while (state.blogs.some((b) => b.slug === candidate && b.id !== excludeId)) {
+    candidate = `${base}-${n}`;
+    n += 1;
+  }
+  return candidate;
+}
+
+function injectSeoIntoHtml(rawHtml: string, req: express.Request, state: DatabaseState): string {
+  const baseUrl = resolveBaseUrl(req);
+  const reqPath = (req.path || '/').split('?')[0];
+  const publishedBlogs = state.blogs
+    .filter((b) => b.status === 'published')
+    .sort((a, b) => (b.publishedAt || b.createdAt).localeCompare(a.publishedAt || a.createdAt));
+
+  let title = 'A3FITNESS – Best Gym in Purnea & Purnia | Strength Club';
+  let description = `Join A3FITNESS, the best gym in Purnea (Purnia) at ${state.website.address}, ${state.website.city}. Strength, cardio, turf, trainers & 50% OFF opening offer.`;
+  let canonicalUrl = `${baseUrl}/`;
+  let ogType = 'website';
+  let ogImage = toAbsoluteUrl(baseUrl, state.website.heroImageUrl);
+  let jsonLd: unknown = buildGymJsonLd(baseUrl, state.website, state.plans, publishedBlogs);
+
+  const blogMatch = reqPath.match(/^\/blog\/([^/]+)\/?$/);
+  if (blogMatch) {
+    let decodedSlug = blogMatch[1];
+    try {
+      decodedSlug = decodeURIComponent(blogMatch[1]);
+    } catch {
+      // keep raw
+    }
+    const post = publishedBlogs.find((b) => b.slug === decodedSlug);
+    if (post) {
+      title = post.seoTitle || `${post.title} | A3FITNESS Purnea`;
+      description = post.seoDescription || post.excerpt;
+      canonicalUrl = `${baseUrl}/blog/${encodeURIComponent(post.slug)}`;
+      ogType = 'article';
+      ogImage = toAbsoluteUrl(baseUrl, post.coverImageUrl || state.website.heroImageUrl);
+      jsonLd = buildBlogPostingJsonLd(baseUrl, post, state.website);
+    }
+  }
+
+  const headBlock = [
+    '<!--SEO_HEAD_START-->',
+    `    <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`,
+    `    <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`,
+    `    <meta property="og:image" content="${escapeHtml(ogImage)}" />`,
+    `    <meta name="twitter:image" content="${escapeHtml(ogImage)}" />`,
+    `    <script type="application/ld+json">${safeJsonLd(jsonLd)}</script>`,
+    '    <!--SEO_HEAD_END-->',
+  ].join('\n');
+
+  return rawHtml
+    .replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="description" content="${escapeHtml(description)}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:title" content="${escapeHtml(title)}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:description" content="${escapeHtml(description)}" />`,
+    )
+    .replace(
+      /<meta\s+property="og:type"\s+content="[^"]*"\s*\/?>/i,
+      `<meta property="og:type" content="${escapeHtml(ogType)}" />`,
+    )
+    .replace(
+      /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:title" content="${escapeHtml(title)}" />`,
+    )
+    .replace(
+      /<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/i,
+      `<meta name="twitter:description" content="${escapeHtml(description)}" />`,
+    )
+    .replace(/<!--SEO_HEAD_START-->[\s\S]*?<!--SEO_HEAD_END-->/, headBlock);
 }
 
 function logActivity(
@@ -335,6 +452,21 @@ async function startServer() {
     res.sendFile(resolved);
   });
 
+  // ========== SEO CRAWLER ENDPOINTS ==========
+  app.get('/robots.txt', (req, res) => {
+    res.type('text/plain').send(buildRobotsTxt(resolveBaseUrl(req)));
+  });
+
+  app.get('/sitemap.xml', (req, res) => {
+    const state = loadStore();
+    const published = state.blogs
+      .filter((b) => b.status === 'published')
+      .sort((a, b) => (b.updatedAt || b.publishedAt).localeCompare(a.updatedAt || a.publishedAt));
+    res
+      .type('application/xml')
+      .send(buildSitemapXml(resolveBaseUrl(req), published, state.website.publishedAt));
+  });
+
   // ========== PUBLIC ROUTES ==========
   app.get('/api/public/site', (_req, res) => {
     const state = loadStore();
@@ -348,7 +480,30 @@ async function startServer() {
         specialisation: t.specialisation,
         notes: t.notes,
       })),
+      blogs: state.blogs
+        .filter((b) => b.status === 'published')
+        .sort((a, b) => (b.publishedAt || b.createdAt).localeCompare(a.publishedAt || a.createdAt)),
     });
+  });
+
+  app.get('/api/public/blogs', (_req, res) => {
+    const state = loadStore();
+    res.json({
+      blogs: state.blogs
+        .filter((b) => b.status === 'published')
+        .sort((a, b) => (b.publishedAt || b.createdAt).localeCompare(a.publishedAt || a.createdAt)),
+    });
+  });
+
+  app.get('/api/public/blogs/:slug', (req, res) => {
+    const state = loadStore();
+    const slug = String(req.params.slug || '').trim().toLowerCase();
+    const post = state.blogs.find((b) => b.status === 'published' && b.slug.toLowerCase() === slug);
+    if (!post) {
+      res.status(404).json({ error: 'Article not found.' });
+      return;
+    }
+    res.json({ blog: post });
   });
 
   app.post('/api/public/enquiries', (req, res) => {
@@ -1468,6 +1623,123 @@ async function startServer() {
     res.json({ website: updated });
   });
 
+  // ========== BLOG MANAGEMENT (Agency Admin Write / Auth Read) ==========
+  app.get('/api/blogs', requireAuth, (_req, res) => {
+    const state = loadStore();
+    const blogs = [...state.blogs].sort((a, b) =>
+      (b.updatedAt || b.createdAt).localeCompare(a.updatedAt || a.createdAt),
+    );
+    res.json({ blogs });
+  });
+
+  app.post('/api/blogs', requireAuth, requireAgency, (req: AuthedRequest, res) => {
+    const parsed = blogPostSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: 'Please complete title, excerpt, and article content.', details: parsed.error.flatten() });
+      return;
+    }
+    const created = mutateStore((state) => {
+      const nowIso = new Date().toISOString();
+      const d = parsed.data;
+      const slug = buildUniqueBlogSlug(state, d.slug || d.title);
+      const post: BlogPost = {
+        id: nextId('blog'),
+        title: d.title,
+        slug,
+        excerpt: d.excerpt,
+        content: d.content,
+        coverImageUrl: safeUrl(d.coverImageUrl) || state.website.heroImageUrl,
+        authorName: d.authorName || req.user!.name || 'A3FITNESS Coaching Team',
+        category: d.category || 'Fitness Guide',
+        tags: (d.tags || []).map((t) => t.trim()).filter(Boolean),
+        seoTitle: d.seoTitle || `${d.title.slice(0, 48)} | A3FITNESS`,
+        seoDescription: d.seoDescription || d.excerpt.slice(0, 160),
+        readTimeMinutes: estimateReadTime(d.content),
+        status: d.status,
+        publishedAt: nowIso,
+        createdAt: nowIso,
+        updatedAt: nowIso,
+      };
+      state.blogs.unshift(post);
+      logActivity(
+        state,
+        req.user!.name,
+        'agency_admin',
+        post.status === 'published' ? 'Published blog post' : 'Saved blog draft',
+        'blog',
+        post.id,
+        `${post.title} (/blog/${post.slug})`,
+      );
+      return post;
+    });
+    res.status(201).json({ blog: created });
+  });
+
+  app.put('/api/blogs/:id', requireAuth, requireAgency, (req: AuthedRequest, res) => {
+    const parsed = blogPostSchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: 'Please complete title, excerpt, and article content.', details: parsed.error.flatten() });
+      return;
+    }
+    const updated = mutateStore((state) => {
+      const idx = state.blogs.findIndex((b) => b.id === req.params.id);
+      if (idx === -1) return null;
+      const existing = state.blogs[idx];
+      const d = parsed.data;
+      const nowIso = new Date().toISOString();
+      const slug = buildUniqueBlogSlug(state, d.slug || d.title, existing.id);
+      const nextPost: BlogPost = {
+        ...existing,
+        title: d.title,
+        slug,
+        excerpt: d.excerpt,
+        content: d.content,
+        coverImageUrl: safeUrl(d.coverImageUrl) || existing.coverImageUrl || state.website.heroImageUrl,
+        authorName: d.authorName || existing.authorName || 'A3FITNESS Coaching Team',
+        category: d.category || existing.category || 'Fitness Guide',
+        tags: (d.tags || []).map((t) => t.trim()).filter(Boolean),
+        seoTitle: d.seoTitle || `${d.title.slice(0, 48)} | A3FITNESS`,
+        seoDescription: d.seoDescription || d.excerpt.slice(0, 160),
+        readTimeMinutes: estimateReadTime(d.content),
+        status: d.status,
+        publishedAt:
+          d.status === 'published' && existing.status !== 'published' ? nowIso : existing.publishedAt || nowIso,
+        updatedAt: nowIso,
+      };
+      state.blogs[idx] = nextPost;
+      logActivity(
+        state,
+        req.user!.name,
+        'agency_admin',
+        'Updated blog post',
+        'blog',
+        nextPost.id,
+        `${nextPost.title} (${nextPost.status})`,
+      );
+      return nextPost;
+    });
+    if (!updated) {
+      res.status(404).json({ error: 'Blog post not found.' });
+      return;
+    }
+    res.json({ blog: updated });
+  });
+
+  app.delete('/api/blogs/:id', requireAuth, requireAgency, (req: AuthedRequest, res) => {
+    const removed = mutateStore((state) => {
+      const idx = state.blogs.findIndex((b) => b.id === req.params.id);
+      if (idx === -1) return null;
+      const [post] = state.blogs.splice(idx, 1);
+      logActivity(state, req.user!.name, 'agency_admin', 'Deleted blog post', 'blog', post.id, post.title);
+      return post;
+    });
+    if (!removed) {
+      res.status(404).json({ error: 'Blog post not found.' });
+      return;
+    }
+    res.json({ deleted: true, id: removed.id });
+  });
+
   // ========== REPORTS ==========
   app.get('/api/reports', requireAuth, (req, res) => {
     const today = getISTDateString();
@@ -1528,24 +1800,37 @@ async function startServer() {
     });
   });
 
-  // ========== VITE / STATIC SERVING ==========
+  // ========== VITE / STATIC SERVING WITH DYNAMIC SEO ==========
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',
     });
+    app.get(['/', '/blog/:slug'], async (req, res, next) => {
+      try {
+        const indexPath = path.resolve(process.cwd(), 'index.html');
+        const raw = fs.readFileSync(indexPath, 'utf8');
+        const transformed = await vite.transformIndexHtml(req.originalUrl, raw);
+        const state = loadStore();
+        res.status(200).set({ 'Content-Type': 'text/html' }).end(injectSeoIntoHtml(transformed, req, state));
+      } catch (err) {
+        next(err);
+      }
+    });
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(process.cwd(), 'dist');
     const indexHtml = path.join(distDir, 'index.html');
-    app.use(express.static(distDir));
-    app.get(/^(?!\/api|\/uploads).*/, (_req, res) => {
+    app.use(express.static(distDir, { index: false }));
+    app.get(/^(?!\/api|\/uploads|\/robots\.txt|\/sitemap\.xml).*/, (req, res) => {
       if (!fs.existsSync(indexHtml)) {
         res.status(500).send('Frontend build not found. Run npm run build first.');
         return;
       }
-      res.sendFile(indexHtml);
+      const raw = fs.readFileSync(indexHtml, 'utf8');
+      const state = loadStore();
+      res.status(200).set({ 'Content-Type': 'text/html' }).send(injectSeoIntoHtml(raw, req, state));
     });
   }
 
