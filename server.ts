@@ -51,7 +51,17 @@ import {
   verifyPassword,
   type AuthedRequest,
 } from './src/server/auth.ts';
-import { loadStore, mutateStore, nextId, nextMemberCode, nextReceiptNumber } from './src/server/store.ts';
+import {
+  flushStoreSync,
+  getPersistenceMode,
+  initStore,
+  loadStore,
+  mutateStore,
+  nextId,
+  nextMemberCode,
+  nextReceiptNumber,
+} from './src/server/store.ts';
+import { isSupabaseConfigured, uploadMediaToSupabase } from './src/server/supabase.ts';
 import type { DatabaseState } from './src/server/seed.ts';
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -68,13 +78,7 @@ const mimeToExt: Record<string, string> = {
 };
 
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: (_req, _file, cb) => cb(null, UPLOADS_DIR),
-    filename: (_req, file, cb) => {
-      const ext = mimeToExt[file.mimetype] || '.jpg';
-      cb(null, `${crypto.randomUUID()}${ext}`);
-    },
-  }),
+  storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
     if (allowedImageMime.has(file.mimetype)) {
@@ -431,14 +435,14 @@ const weightSchema = z.object({
 });
 
 async function startServer() {
-  loadStore();
+  const mode = await initStore();
   const app = express();
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '2mb' }));
 
   // Lightweight health check for Render and uptime monitors
   app.get('/api/health', (_req, res) => {
-    res.json({ status: 'ok', timestamp: new Date().toISOString() });
+    res.json({ status: 'ok', persistence: getPersistenceMode(), timestamp: new Date().toISOString() });
   });
 
   // Serve uploaded files safely with path confinement
@@ -692,7 +696,7 @@ async function startServer() {
 
   // ========== IMAGE UPLOAD (Authenticated: Agency + Owner/Trainer) ==========
   app.post('/api/uploads', requireAuth, (req, res) => {
-    upload.single('file')(req, res, (err) => {
+    upload.single('file')(req, res, async (err) => {
       if (err) {
         res.status(400).json({ error: err.message || 'Image upload failed.' });
         return;
@@ -701,7 +705,25 @@ async function startServer() {
         res.status(400).json({ error: 'No image file provided.' });
         return;
       }
-      res.status(201).json({ url: `/uploads/${req.file.filename}` });
+      const ext = mimeToExt[req.file.mimetype] || '.jpg';
+      const filename = `${crypto.randomUUID()}${ext}`;
+
+      if (isSupabaseConfigured()) {
+        const uploaded = await uploadMediaToSupabase(filename, req.file.buffer, req.file.mimetype);
+        if (uploaded.url) {
+          res.status(201).json({ url: uploaded.url });
+          return;
+        }
+        console.error('Supabase Storage upload failed; falling back to local disk:', uploaded.error);
+      }
+
+      try {
+        fs.writeFileSync(path.join(UPLOADS_DIR, filename), req.file.buffer);
+        res.status(201).json({ url: `/uploads/${filename}` });
+      } catch (writeErr) {
+        console.error('Local image write failed:', writeErr);
+        res.status(500).json({ error: 'Unable to save uploaded image.' });
+      }
     });
   });
 
@@ -1834,8 +1856,19 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`A3FITNESS server listening on http://0.0.0.0:${PORT}`);
+  const server = app.listen(PORT, '0.0.0.0', () => {
+    console.log(`A3FITNESS server listening on http://0.0.0.0:${PORT} (persistence: ${mode})`);
+  });
+
+  const shutdown = async () => {
+    await flushStoreSync();
+    server.close(() => process.exit(0));
+  };
+  process.on('SIGTERM', () => {
+    void shutdown();
+  });
+  process.on('SIGINT', () => {
+    void shutdown();
   });
 }
 
