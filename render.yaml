@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: a3fitness
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_URL
+        sync: false
+      - key: AGENCY_ADMIN_EMAIL
+        value: admin@a3fitness.in
+      - key: AGENCY_ADMIN_PASSWORD
+        sync: false
+      - key: OWNER_EMAIL
+        value: owner@a3fitness.in
+      - key: OWNER_PASSWORD
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
