@@ -202,35 +202,45 @@ export function DashboardOverview({
               <h2 className="text-sm font-semibold text-white">Active vs Expired Members</h2>
               <p className="text-xs text-[#9BA9BC]">Automatic status distribution</p>
             </div>
-            <div className="relative h-[270px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={charts.activeVsExpired}
-                    dataKey="value"
-                    nameKey="name"
-                    cx="50%"
-                    cy="46%"
-                    innerRadius={58}
-                    outerRadius={88}
-                    paddingAngle={2}
-                    isAnimationActive={false}
-                  >
-                    {charts.activeVsExpired.map((entry, idx) => (
-                      <Cell key={idx} fill={entry.color} stroke="#0E131B" strokeWidth={2} />
-                    ))}
-                  </Pie>
-                  <Tooltip contentStyle={tooltipStyle} />
-                  <Legend wrapperStyle={{ fontSize: '11px' }} />
-                </PieChart>
-              </ResponsiveContainer>
-              {kpis && (
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pb-9">
-                  <span className="font-mono-num text-2xl font-bold text-white">{kpis.totalMembers}</span>
+            {charts.activeVsExpired.length === 0 ? (
+              <div className="flex h-[270px] flex-col items-center justify-center">
+                <div className="flex h-36 w-36 flex-col items-center justify-center rounded-full border-[14px] border-[#1A2434]">
+                  <span className="font-mono-num text-2xl font-bold text-white">{kpis?.totalMembers ?? 0}</span>
                   <span className="text-[10px] text-[#9BA9BC]">Total Members</span>
                 </div>
-              )}
-            </div>
+                <p className="mt-4 text-xs text-[#777]">No members added yet.</p>
+              </div>
+            ) : (
+              <div className="relative h-[270px] w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={charts.activeVsExpired}
+                      dataKey="value"
+                      nameKey="name"
+                      cx="50%"
+                      cy="46%"
+                      innerRadius={58}
+                      outerRadius={88}
+                      paddingAngle={2}
+                      isAnimationActive={false}
+                    >
+                      {charts.activeVsExpired.map((entry, idx) => (
+                        <Cell key={idx} fill={entry.color} stroke="#0E131B" strokeWidth={2} />
+                      ))}
+                    </Pie>
+                    <Tooltip contentStyle={tooltipStyle} />
+                    <Legend wrapperStyle={{ fontSize: '11px' }} />
+                  </PieChart>
+                </ResponsiveContainer>
+                {kpis && (
+                  <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center pb-9">
+                    <span className="font-mono-num text-2xl font-bold text-white">{kpis.totalMembers}</span>
+                    <span className="text-[10px] text-[#9BA9BC]">Total Members</span>
+                  </div>
+                )}
+              </div>
+            )}
           </div>
 
           {/* 3. Daily Collections */}

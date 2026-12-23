@@ -137,7 +137,7 @@ export function requireAgency(req: AuthedRequest, res: Response, next: NextFunct
   }
   if (req.user.role !== 'agency_admin') {
     res.status(403).json({
-      error: 'Read-only access: Owner accounts cannot create, modify, or delete records.',
+      error: 'Restricted access: Owner + Trainer accounts can view records and add new members, but cannot modify or delete existing records or settings.',
     });
     return;
   }

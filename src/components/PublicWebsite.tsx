@@ -166,7 +166,7 @@ export function PublicWebsite({
                 Equipment
               </button>
             )}
-            {website.sectionVisibility.trainers && (
+            {website.sectionVisibility.trainers && trainers.length > 0 && (
               <button type="button" onClick={() => scrollTo('trainers')} className="hover:text-[#7DD3FC] transition-colors whitespace-nowrap shrink-0 cursor-pointer">
                 Trainers
               </button>
@@ -210,7 +210,7 @@ export function PublicWebsite({
             {website.sectionVisibility.equipment && (
               <button type="button" onClick={() => scrollTo('equipment')} className="block w-full text-left text-sm text-[#D6E2F0] py-1.5">Equipment</button>
             )}
-            {website.sectionVisibility.trainers && (
+            {website.sectionVisibility.trainers && trainers.length > 0 && (
               <button type="button" onClick={() => scrollTo('trainers')} className="block w-full text-left text-sm text-[#D6E2F0] py-1.5">Trainers</button>
             )}
             {website.sectionVisibility.memberships && (
@@ -225,7 +225,6 @@ export function PublicWebsite({
                 <MessageCircle className="h-3.5 w-3.5" />
                 <span>WhatsApp</span>
               </a>
-              <button type="button" onClick={() => { setMobileMenuOpen(false); onOpenAuth('agency_admin'); }} className={`${btnSecondaryClass} w-full text-xs`}>Portal Sign In</button>
             </div>
           </div>
         )}
@@ -304,13 +303,6 @@ export function PublicWebsite({
               >
                 Explore Memberships
               </button>
-              <button
-                type="button"
-                onClick={() => onOpenAuth('agency_admin')}
-                className="ml-1 text-xs font-medium text-[#9BA9BC] hover:text-[#7DD3FC] underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                Agency / Owner Sign In
-              </button>
             </div>
           </div>
         </div>
@@ -356,7 +348,7 @@ export function PublicWebsite({
           </div>
           <div className="px-6 py-7">
             <p className="font-mono-num text-2xl font-semibold text-[#7DD3FC]">
-              {plans.length > 0 ? formatINR(Math.min(...plans.map((p) => p.price))) : '₹3,000'}
+              {plans.length > 0 ? formatINR(Math.min(...plans.map((p) => p.price))) : '—'}
             </p>
             <p className="mt-1 text-xs text-[#9BA9BC]">Starting Membership Tier</p>
           </div>
@@ -390,7 +382,7 @@ export function PublicWebsite({
       )}
 
       {/* CLIENT TRANSFORMATIONS */}
-      {website.sectionVisibility.transformations && (
+      {website.sectionVisibility.transformations && website.transformations.length > 0 && (
         <section id="transformations" className="border-y border-[#1A2434] bg-[#0B0F16] py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
@@ -485,7 +477,7 @@ export function PublicWebsite({
       )}
 
       {/* TRAINERS */}
-      {website.sectionVisibility.trainers && (
+      {website.sectionVisibility.trainers && trainers.length > 0 && (
         <section id="trainers" className="border-y border-[#1A2434] bg-[#0B0F16] py-20 lg:py-24">
           <div className="mx-auto max-w-7xl px-6">
             <div className="max-w-xl mb-12">
@@ -977,12 +969,6 @@ export function PublicWebsite({
             <a href={generalJoinWhatsApp} target="_blank" rel="noopener noreferrer" className="text-[#7DD3FC] hover:text-white transition-colors">
               WhatsApp {whatsappNumber}
             </a>
-            <button type="button" onClick={() => onOpenAuth('agency_admin')} className="hover:text-white transition-colors cursor-pointer">
-              Agency Admin Panel
-            </button>
-            <button type="button" onClick={() => onOpenAuth('owner')} className="hover:text-white transition-colors cursor-pointer">
-              Owner Dashboard (Read-Only)
-            </button>
             {website.socialLinks.instagram && (
               <a href={website.socialLinks.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-[#7DD3FC] transition-colors">
                 <Instagram className="h-4 w-4" />
@@ -1000,8 +986,27 @@ export function PublicWebsite({
             )}
           </div>
         </div>
-        <div className="border-t border-[#141B26] px-6 py-4 text-center text-xs text-[#64748B]">
-          © {new Date().getFullYear()} A3FITNESS. All rights reserved.
+        <div className="border-t border-[#141B26] px-6 pt-5 pb-20 sm:pb-6">
+          <div className="mx-auto max-w-7xl flex flex-col items-center justify-center gap-2.5 text-center text-xs">
+            <p className="text-[#64748B]">© {new Date().getFullYear()} A3FITNESS. All rights reserved.</p>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[#9BA9BC]">
+              <button
+                type="button"
+                onClick={() => onOpenAuth('agency_admin')}
+                className="hover:text-[#7DD3FC] transition-colors cursor-pointer"
+              >
+                Agency Admin Sign In
+              </button>
+              <span className="text-[#334155]" aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={() => onOpenAuth('owner')}
+                className="hover:text-white transition-colors cursor-pointer"
+              >
+                Owner + Trainer Sign In
+              </button>
+            </div>
+          </div>
         </div>
       </footer>
 

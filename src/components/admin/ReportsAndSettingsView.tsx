@@ -249,7 +249,7 @@ export function ReportsView({ onToast }: { onToast: (msg: string, tone?: 'ok' | 
 
 export function SettingsView({ onToast }: { onToast: (msg: string, tone?: 'ok' | 'err') => void }) {
   const [owner, setOwner] = useState<{ name: string; email: string } | null>(null);
-  const [form, setForm] = useState({ name: 'Gym Owner', email: 'owner@a3fitness.in', password: '' });
+  const [form, setForm] = useState({ name: 'Owner + Trainer', email: 'owner@a3fitness.in', password: '' });
   const [saving, setSaving] = useState(false);
 
   React.useEffect(() => {
@@ -285,33 +285,33 @@ export function SettingsView({ onToast }: { onToast: (msg: string, tone?: 'ok' |
     <div className="space-y-6 animate-fade-in max-w-2xl">
       <div>
         <h1 className="font-display text-3xl font-bold text-white">Access & Settings</h1>
-        <p className="text-xs text-[#9BA9BC] mt-0.5">Manage the separate read-only login for the gym owner.</p>
+        <p className="text-xs text-[#9BA9BC] mt-0.5">Manage the separate login for the Owner + Trainer panel.</p>
       </div>
 
       <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] p-6 space-y-5">
         <div className="flex items-start gap-3">
           <ShieldCheck className="h-5 w-5 text-[#7DD3FC] shrink-0 mt-0.5" />
           <div>
-            <h2 className="text-sm font-semibold text-white">Owner Dashboard (Strictly Read-Only)</h2>
+            <h2 className="text-sm font-semibold text-white">Owner + Trainer Panel (View + Add Members)</h2>
             <p className="text-xs text-[#9BA9BC] mt-1">
-              {owner ? `Active owner login: ${owner.email}. ` : 'No owner login configured yet. '}
-              Every write endpoint on the server rejects owner sessions with HTTP 403 Forbidden.
+              {owner ? `Active Owner + Trainer login: ${owner.email}. ` : 'No Owner + Trainer login configured yet. '}
+              This account can view live dashboards and add new members (with optional profile photos), while all edit, delete, finance, and website endpoints remain restricted to Agency Admin (HTTP 403 Forbidden).
             </p>
           </div>
         </div>
 
         <form onSubmit={handleSave} className="space-y-4">
-          <Field label="Owner Display Name" required>
+          <Field label="Owner + Trainer Display Name" required>
             <input className={inputClass} required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
           </Field>
-          <Field label="Owner Email" required>
+          <Field label="Owner + Trainer Email" required>
             <input type="email" className={inputClass} required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
           </Field>
           <Field label={owner ? 'New Password (min 6 chars)' : 'Set Password (min 6 chars)'} required>
             <input type="password" minLength={6} className={inputClass} required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
           </Field>
           <button type="submit" disabled={saving} className={btnPrimaryClass}>
-            {saving ? 'Saving...' : owner ? 'Update Owner Credentials' : 'Create Owner Account'}
+            {saving ? 'Saving...' : owner ? 'Update Owner + Trainer Credentials' : 'Create Owner + Trainer Account'}
           </button>
         </form>
       </div>

@@ -61,6 +61,7 @@ export function MembersView({
   plans,
   trainers,
   readOnly,
+  canAddMembers,
   initialFilter = 'all',
   selectedMemberId,
   prefillEnquiry,
@@ -73,6 +74,7 @@ export function MembersView({
   plans: MembershipPlan[];
   trainers: Trainer[];
   readOnly: boolean;
+  canAddMembers?: boolean;
   initialFilter?: string;
   selectedMemberId: string | null;
   prefillEnquiry?: {
@@ -807,7 +809,7 @@ export function MembersView({
           <h1 className="font-display text-3xl font-bold text-white">Members</h1>
           <p className="text-xs text-[#9BA9BC] mt-0.5">{members.length} total registered members</p>
         </div>
-        {!readOnly && (
+        {(canAddMembers ?? !readOnly) && (
           <button type="button" onClick={() => setShowAdd(true)} className={btnPrimaryClass}>
             <Plus className="h-4 w-4" />
             <span>Add New Member</span>
@@ -855,7 +857,7 @@ export function MembersView({
         <EmptyState
           title="No members match this filter"
           description="Try clearing the search query or registering a new member."
-          action={!readOnly ? <button type="button" onClick={() => setShowAdd(true)} className={btnPrimaryClass}>Add New Member</button> : undefined}
+          action={(canAddMembers ?? !readOnly) ? <button type="button" onClick={() => setShowAdd(true)} className={btnPrimaryClass}>Add New Member</button> : undefined}
         />
       ) : (
         <div className="rounded-xl border border-[#1F2A3A] bg-[#0E131B] overflow-hidden">

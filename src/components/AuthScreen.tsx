@@ -23,7 +23,7 @@ export function AuthScreen({
     adminName: 'Agency Admin',
     adminEmail: 'admin@a3fitness.in',
     adminPassword: '',
-    ownerName: 'Gym Owner',
+    ownerName: 'Owner + Trainer',
     ownerEmail: 'owner@a3fitness.in',
     ownerPassword: '',
   });
@@ -108,8 +108,8 @@ export function AuthScreen({
             <div className="flex items-start gap-3">
               <Eye className="h-5 w-5 text-[#9BA9BC] shrink-0 mt-0.5" />
               <div>
-                <p className="font-medium text-white">Owner Dashboard (Read-Only)</p>
-                <p className="text-xs text-[#9BA9BC]">Strictly read-only live view enforced on the backend API — complete transparency with zero edit permissions.</p>
+                <p className="font-medium text-white">Owner + Trainer Panel</p>
+                <p className="text-xs text-[#9BA9BC]">Live visibility into gym metrics plus access to register new members — without edit or delete permissions on existing records.</p>
               </div>
             </div>
           </div>
@@ -145,7 +145,7 @@ export function AuthScreen({
               <>
                 <h2 className="text-2xl font-semibold text-white">Create Admin Access</h2>
                 <p className="mt-1.5 text-xs text-[#9BA9BC] leading-relaxed">
-                  Set your Agency Admin password to unlock the control centre. Optionally configure a separate read-only Owner login now or later in Settings.
+                  Set your Agency Admin password to unlock the control centre. Optionally configure a separate Owner + Trainer login now or later in Settings.
                 </p>
 
                 <form onSubmit={handleSetup} className="mt-6 space-y-4">
@@ -171,8 +171,8 @@ export function AuthScreen({
                   </Field>
 
                   <div className="pt-3 border-t border-[#1F2A3A] space-y-4">
-                    <p className="text-xs font-medium text-[#D4D4D4]">Optional: Owner Read-Only Account</p>
-                    <Field label="Owner Email">
+                    <p className="text-xs font-medium text-[#D4D4D4]">Optional: Owner + Trainer Account</p>
+                    <Field label="Owner + Trainer Email">
                       <input
                         type="email"
                         className={inputClass}
@@ -181,7 +181,7 @@ export function AuthScreen({
                         onChange={(e) => setSetupForm({ ...setupForm, ownerEmail: e.target.value })}
                       />
                     </Field>
-                    <Field label="Owner Password (min 6 chars)">
+                    <Field label="Owner + Trainer Password (min 6 chars)">
                       <input
                         type="password"
                         minLength={6}
@@ -206,9 +206,11 @@ export function AuthScreen({
               </>
             ) : (
               <>
-                <h2 className="text-2xl font-semibold text-white">Sign In to A3FITNESS</h2>
+                <h2 className="text-2xl font-semibold text-white">
+                  {preferredRole === 'owner' ? 'Owner + Trainer Sign In' : 'Sign In to A3FITNESS'}
+                </h2>
                 <p className="mt-1.5 text-xs text-[#9BA9BC]">
-                  Enter your Agency Admin or read-only Owner credentials.
+                  Enter your Agency Admin or Owner + Trainer credentials.
                 </p>
 
                 <form onSubmit={handleLogin} className="mt-6 space-y-4">

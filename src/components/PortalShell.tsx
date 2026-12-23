@@ -226,7 +226,7 @@ export function PortalShell({
             A3<span className="text-[#7DD3FC]">FITNESS</span>
           </p>
           <p className="text-[11px] text-[#9BA9BC]">
-            {readOnly ? 'Owner Dashboard · Read-Only' : 'Agency Control Centre'}
+            {readOnly ? 'Owner + Trainer Panel' : 'Agency Control Centre'}
           </p>
         </div>
         <button
@@ -328,7 +328,7 @@ export function PortalShell({
               <Menu className="h-4 w-4" />
             </button>
             <div className="text-xs text-[#9BA9BC] truncate">
-              <span>{readOnly ? 'Owner Dashboard' : 'Agency Admin'}</span>
+              <span>{readOnly ? 'Owner + Trainer' : 'Agency Admin'}</span>
               <span className="mx-2 text-[#334155]">/</span>
               <span className="text-white font-medium capitalize">
                 {navItems.find((n) => n.id === section)?.label || section}
@@ -340,7 +340,7 @@ export function PortalShell({
             {readOnly && (
               <span className="hidden sm:inline-flex items-center gap-1.5 text-xs text-[#9BA9BC]">
                 <Shield className="h-3.5 w-3.5 text-[#7DD3FC]" />
-                <span>Read-Only Access</span>
+                <span>View & Add Members</span>
               </span>
             )}
             <button
@@ -394,6 +394,7 @@ export function PortalShell({
               plans={plans}
               trainers={trainers}
               readOnly={readOnly}
+              canAddMembers
               initialFilter={sectionFilter}
               selectedMemberId={selectedMemberId}
               prefillEnquiry={prefillEnquiry}

@@ -535,8 +535,8 @@ async function startServer() {
     res.json({ owner: owner ? toPublicUser(owner) : null });
   });
 
-  // ========== IMAGE UPLOAD (Agency Only) ==========
-  app.post('/api/uploads', requireAuth, requireAgency, (req, res) => {
+  // ========== IMAGE UPLOAD (Authenticated: Agency + Owner/Trainer) ==========
+  app.post('/api/uploads', requireAuth, (req, res) => {
     upload.single('file')(req, res, (err) => {
       if (err) {
         res.status(400).json({ error: err.message || 'Image upload failed.' });
@@ -550,7 +550,7 @@ async function startServer() {
     });
   });
 
-  // ========== DASHBOARD (Authenticated: Agency + Read-Only Owner) ==========
+  // ========== DASHBOARD (Authenticated: Agency + Owner/Trainer) ==========
   app.get('/api/dashboard', requireAuth, (req, res) => {
     const today = getISTDateString();
     const presetRaw = String(req.query.preset || 'this_month') as DateFilterPreset;
@@ -645,7 +645,7 @@ async function startServer() {
     });
   });
 
-  app.post('/api/members', requireAuth, requireAgency, (req: AuthedRequest, res) => {
+  app.post('/api/members', requireAuth, (req: AuthedRequest, res) => {
     const parsed = memberCreateSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({ error: 'Please check member form fields.', details: parsed.error.flatten() });
@@ -749,7 +749,7 @@ async function startServer() {
         }
       }
 
-      if (parsed.data.enquiryId) {
+      if (parsed.data.enquiryId && req.user!.role === 'agency_admin') {
         const enq = state.enquiries.find((e) => e.id === parsed.data.enquiryId);
         if (enq) {
           enq.status = 'Converted';
@@ -767,7 +767,7 @@ async function startServer() {
       logActivity(
         state,
         req.user!.name,
-        'agency_admin',
+        req.user!.role,
         'Registered member',
         'member',
         memberId,
