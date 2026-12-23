@@ -143,6 +143,33 @@ export function getPersistenceMode(): 'supabase' | 'local' {
   return persistenceMode;
 }
 
+function applyOneTimeMigrations(state: DatabaseState): boolean {
+  let changed = false;
+  if (!Array.isArray(state.schemaMigrations)) {
+    state.schemaMigrations = [];
+  }
+  if (!state.schemaMigrations.includes('monthly-plan-2000')) {
+    const monthly = state.plans.find(
+      (p) => p.id === 'plan-monthly' || (p.durationDays === 30 && /monthly/i.test(p.name)),
+    );
+    if (monthly && monthly.price === 2500) {
+      monthly.price = 2000;
+      monthly.updatedAt = new Date().toISOString();
+    }
+    const offerBlog = state.blogs.find((b) => b.id === 'blog-a3fitness-opening-offer-first-100');
+    if (offerBlog && offerBlog.content.includes('Monthly Membership: ₹2,500')) {
+      offerBlog.content = offerBlog.content.replace(
+        'Monthly Membership: ₹2,500',
+        'Monthly Membership: ₹2,000',
+      );
+      offerBlog.updatedAt = new Date().toISOString();
+    }
+    state.schemaMigrations.push('monthly-plan-2000');
+    changed = true;
+  }
+  return changed;
+}
+
 export async function initStore(): Promise<'supabase' | 'local'> {
   if (isSupabaseConfigured()) {
     const remote = await loadStateFromSupabase();
@@ -151,12 +178,20 @@ export async function initStore(): Promise<'supabase' | 'local'> {
       supabaseTablePending = false;
       if (remote.found && remote.data && Array.isArray(remote.data.members) && Array.isArray(remote.data.plans)) {
         memoryState = hydrateDefaults(remote.data);
+        const migrated = applyOneTimeMigrations(memoryState);
         writeLocalFile(memoryState);
+        if (migrated) {
+          const saved = await saveStateToSupabase(memoryState);
+          if (!saved.ok) {
+            console.error('Failed to persist monthly-plan-2000 migration to Supabase:', saved.error);
+          }
+        }
         return 'supabase';
       }
       // First run on a clean Supabase database: migrate local data if present, else seed cleanly
       const existingLocal = readLocalFile();
       memoryState = existingLocal ? hydrateDefaults(existingLocal) : createInitialSeedState();
+      applyOneTimeMigrations(memoryState);
       writeLocalFile(memoryState);
       const seeded = await saveStateToSupabase(memoryState);
       if (!seeded.ok) {
@@ -189,8 +224,12 @@ export async function initStore(): Promise<'supabase' | 'local'> {
   const local = readLocalFile();
   if (local) {
     memoryState = local;
+    if (applyOneTimeMigrations(memoryState)) {
+      writeLocalFile(memoryState);
+    }
   } else {
     memoryState = createInitialSeedState();
+    applyOneTimeMigrations(memoryState);
     writeLocalFile(memoryState);
   }
   return 'local';

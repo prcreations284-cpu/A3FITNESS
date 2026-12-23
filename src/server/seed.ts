@@ -52,6 +52,7 @@ export interface DatabaseState {
     memberSeq: number;
     receiptSeq: number;
   };
+  schemaMigrations?: string[];
 }
 
 export const INITIAL_WEBSITE_CONTENT: WebsiteContent = {
@@ -255,7 +256,7 @@ Visit A3FITNESS at Chitrwani Chowk, Bhatta Bajar, HDFC Bank 4th Floor, Purnea or
     content: `To celebrate our grand opening at Chitrwani Chowk, Bhatta Bajar, HDFC Bank 4th Floor, Purnea, A3FITNESS is offering an exclusive opening discount for our first 100 members — valid until 27 January.
 
 ## Grand Opening Membership Pricing
-- Monthly Membership: ₹2,500 (30 days full gym, strength, cardio & turf access + 1-week training & diet guidance)
+- Monthly Membership: ₹2,000 (30 days full gym, strength, cardio & turf access + 1-week training & diet guidance)
 - Quarterly Membership: ₹6,000 (was ₹7,500 — save ₹1,500 on 90 days)
 - Half-Yearly Membership: ₹8,000 (50% OFF — was ₹16,000, first 100 members only)
 - Annual Membership: ₹15,000 (50% OFF — was ₹30,000, first 100 members only)
@@ -296,7 +297,7 @@ export function createInitialSeedState(): DatabaseState {
       id: 'plan-monthly',
       name: 'Monthly Membership',
       durationDays: 30,
-      price: 2500,
+      price: 2000,
       benefits: [
         'Full gym access',
         'Unlimited strength training access',

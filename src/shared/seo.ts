@@ -62,7 +62,7 @@ export function toAbsoluteUrl(baseUrl: string, maybeRelative: string): string {
 
 export function buildFaqItems(website: WebsiteContent, plans: MembershipPlan[]): FaqItem[] {
   const activePlans = plans.filter((p) => p.active);
-  const lowestPrice = activePlans.length > 0 ? Math.min(...activePlans.map((p) => p.price)) : 2500;
+  const lowestPrice = activePlans.length > 0 ? Math.min(...activePlans.map((p) => p.price)) : 2000;
   const planSummary = activePlans
     .map((p) => `${p.name} (₹${p.price.toLocaleString('en-IN')} for ${p.durationDays} days)`)
     .join(', ');
@@ -109,7 +109,7 @@ export function buildGymJsonLd(
   const cleanBase = baseUrl.replace(/\/+$/, '');
   const activePlans = plans.filter((p) => p.active);
   const priceValues = activePlans.map((p) => p.price);
-  const minPrice = priceValues.length ? Math.min(...priceValues) : 2500;
+  const minPrice = priceValues.length ? Math.min(...priceValues) : 2000;
   const maxPrice = priceValues.length ? Math.max(...priceValues) : 15000;
   const faqs = buildFaqItems(website, activePlans);
   const lat = Number(website.mapLatitude) || 25.7771;
