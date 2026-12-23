@@ -1,0 +1,1015 @@
+{
+  "users": [],
+  "sessions": [],
+  "plans": [
+    {
+      "id": "plan-monthly",
+      "name": "Monthly Access",
+      "durationDays": 30,
+      "price": 3000,
+      "benefits": [
+        "Full strength & cardio floor access",
+        "Locker room & shower facility",
+        "Initial orientation session"
+      ],
+      "specialOffer": "",
+      "active": true,
+      "createdAt": "2026-12-23T07:29:41.779Z",
+      "updatedAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "plan-quarterly",
+      "name": "Quarterly Strength",
+      "durationDays": 90,
+      "price": 7500,
+      "benefits": [
+        "Full strength, turf & cardio access",
+        "Monthly body weight & measurement review",
+        "Custom 4-day training split",
+        "1 guest pass per month"
+      ],
+      "specialOffer": "Save ₹1,500 vs monthly",
+      "active": true,
+      "createdAt": "2026-12-23T07:29:41.779Z",
+      "updatedAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "plan-half-yearly",
+      "name": "6-Month Commit",
+      "durationDays": 180,
+      "price": 13500,
+      "benefits": [
+        "Everything in Quarterly Strength",
+        "Bi-weekly coach check-in",
+        "7-day freeze allowance",
+        "Nutrition habit blueprint"
+      ],
+      "specialOffer": "Free assessment & kit bag",
+      "active": true,
+      "createdAt": "2026-12-23T07:29:41.779Z",
+      "updatedAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "plan-annual",
+      "name": "Annual Founders",
+      "durationDays": 365,
+      "price": 24000,
+      "benefits": [
+        "Unrestricted full-club access",
+        "Monthly 1-on-1 form clinic",
+        "30-day membership freeze option",
+        "Priority personal training slots",
+        "4 guest passes per quarter"
+      ],
+      "specialOffer": "Best Value · ₹2,000/mo effective",
+      "active": true,
+      "createdAt": "2026-12-23T07:29:41.779Z",
+      "updatedAt": "2026-12-23T07:29:41.779Z"
+    }
+  ],
+  "trainers": [
+    {
+      "id": "tr-coach-1",
+      "fullName": "Arjun Kulkarni",
+      "photoUrl": "/src/assets/images/trainer_strength_coach_1798010475085.jpg",
+      "phone": "9845011223",
+      "email": "arjun@a3fitness.in",
+      "specialisation": "Strength & Powerlifting",
+      "joiningDate": "2024-03-15",
+      "salary": 48000,
+      "notes": "CSCS-certified lead coach handling barbell mechanics and hypertrophy blocks.",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "tr-coach-2",
+      "fullName": "Kavya Menon",
+      "photoUrl": "/src/assets/images/trainer_mobility_coach_1798010475076.jpg",
+      "phone": "9845044556",
+      "email": "kavya@a3fitness.in",
+      "specialisation": "Functional Fitness & Mobility",
+      "joiningDate": "2024-08-01",
+      "salary": 42000,
+      "notes": "Focuses on conditioning circuits, joint longevity, and sustainable fat loss programs.",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    }
+  ],
+  "members": [
+    {
+      "id": "mem-1",
+      "memberCode": "A3F-1001",
+      "fullName": "Siddharth Verma",
+      "photoUrl": "",
+      "phone": "9820112233",
+      "email": "siddharth.v@example.com",
+      "dateOfBirth": "1994-06-12",
+      "age": 32,
+      "gender": "Male",
+      "heightCm": 178,
+      "weightKg": 79.4,
+      "occupation": "Product Architect",
+      "address": "12th Main, Indiranagar, Bengaluru",
+      "emergencyContact": "9820110099 (Father)",
+      "fitnessGoal": "Build Lean Muscle",
+      "medicalNotes": "None",
+      "planId": "plan-annual",
+      "registrationDate": "2026-08-25",
+      "startDate": "2026-08-25",
+      "expiryDate": "2027-08-25",
+      "totalFee": 24000,
+      "assignedTrainerId": "tr-coach-1",
+      "paused": false,
+      "cancelled": false,
+      "notes": "Trains 6:30 AM consistently.",
+      "createdAt": "2026-12-23T07:29:41.779Z",
+      "updatedAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "mem-2",
+      "memberCode": "A3F-1002",
+      "fullName": "Ananya Iyer",
+      "photoUrl": "",
+      "phone": "9900223344",
+      "email": "ananya.iyer@example.com",
+      "dateOfBirth": "1997-02-20",
+      "age": 29,
+      "gender": "Female",
+      "heightCm": 164,
+      "weightKg": 58.2,
+      "occupation": "UX Lead",
+      "address": "Domlur Layout, Bengaluru",
+      "emergencyContact": "9900220011 (Mother)",
+      "fitnessGoal": "Strength & Mobility",
+      "medicalNotes": "Mild right wrist sensitivity during flat barbell bench.",
+      "planId": "plan-quarterly",
+      "registrationDate": "2026-09-27",
+      "startDate": "2026-09-27",
+      "expiryDate": "2026-12-26",
+      "totalFee": 7500,
+      "assignedTrainerId": "tr-coach-2",
+      "paused": false,
+      "cancelled": false,
+      "notes": "Prefers evening 7:00 PM slot.",
+      "createdAt": "2026-12-23T07:29:41.779Z",
+      "updatedAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "mem-3",
+      "memberCode": "A3F-1003",
+      "fullName": "Karan Malhotra",
+      "photoUrl": "",
+      "phone": "9880334455",
+      "email": "karan.m@example.com",
+      "dateOfBirth": "1991-11-04",
+      "age": 35,
+      "gender": "Male",
+      "heightCm": 181,
+      "weightKg": 88,
+      "occupation": "Chartered Accountant",
+      "address": "Koramangala 4th Block, Bengaluru",
+      "emergencyContact": "9880339988 (Spouse)",
+      "fitnessGoal": "Fat Loss & Conditioning",
+      "medicalNotes": "None",
+      "planId": "plan-quarterly",
+      "registrationDate": "2026-12-08",
+      "startDate": "2026-12-08",
+      "expiryDate": "2027-03-08",
+      "totalFee": 5000,
+      "assignedTrainerId": "tr-coach-1",
+      "paused": false,
+      "cancelled": false,
+      "notes": "Corporate referral — agreed to clear balance by month end.",
+      "createdAt": "2026-12-23T07:29:41.779Z",
+      "updatedAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "mem-4",
+      "memberCode": "A3F-1004",
+      "fullName": "Priya Nair",
+      "photoUrl": "",
+      "phone": "9740445566",
+      "email": "priya.nair@example.com",
+      "dateOfBirth": "1996-08-19",
+      "age": 30,
+      "gender": "Female",
+      "heightCm": 162,
+      "weightKg": 61.5,
+      "occupation": "Civil Engineer",
+      "address": "Ulsoor, Bengaluru",
+      "emergencyContact": "9740440022 (Brother)",
+      "fitnessGoal": "General Fitness",
+      "medicalNotes": "None",
+      "planId": "plan-monthly",
+      "registrationDate": "2026-11-23",
+      "startDate": "2026-11-23",
+      "expiryDate": "2026-12-23",
+      "totalFee": 3000,
+      "assignedTrainerId": "tr-coach-2",
+      "paused": false,
+      "cancelled": false,
+      "notes": "Asked about upgrading to Quarterly.",
+      "createdAt": "2026-12-23T07:29:41.779Z",
+      "updatedAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "mem-5",
+      "memberCode": "A3F-1005",
+      "fullName": "Devansh Sharma",
+      "photoUrl": "",
+      "phone": "9844556677",
+      "email": "devansh.s@example.com",
+      "dateOfBirth": "1993-04-08",
+      "age": 33,
+      "gender": "Male",
+      "heightCm": 175,
+      "weightKg": 74,
+      "occupation": "Startup Founder",
+      "address": "HAL 2nd Stage, Bengaluru",
+      "emergencyContact": "9844550011 (Brother)",
+      "fitnessGoal": "Athletic Conditioning",
+      "medicalNotes": "None",
+      "planId": "plan-monthly",
+      "registrationDate": "2026-11-16",
+      "startDate": "2026-11-16",
+      "expiryDate": "2026-12-16",
+      "totalFee": 3000,
+      "assignedTrainerId": "tr-coach-1",
+      "paused": false,
+      "cancelled": false,
+      "notes": "Travelling last week — follow up on renewal.",
+      "createdAt": "2026-12-23T07:29:41.779Z",
+      "updatedAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "mem-6",
+      "memberCode": "A3F-1006",
+      "fullName": "Neha Kulkarni",
+      "photoUrl": "",
+      "phone": "9980667788",
+      "email": "neha.k@example.com",
+      "dateOfBirth": "1998-01-15",
+      "age": 28,
+      "gender": "Female",
+      "heightCm": 168,
+      "weightKg": 59.8,
+      "occupation": "Physiotherapist",
+      "address": "CMH Road, Indiranagar, Bengaluru",
+      "emergencyContact": "9980660001 (Father)",
+      "fitnessGoal": "Strength & Endurance",
+      "medicalNotes": "None",
+      "planId": "plan-half-yearly",
+      "registrationDate": "2026-06-27",
+      "startDate": "2026-06-27",
+      "expiryDate": "2026-12-24",
+      "totalFee": 13500,
+      "assignedTrainerId": "tr-coach-2",
+      "paused": false,
+      "cancelled": false,
+      "notes": "Consistent afternoon lifter.",
+      "createdAt": "2026-12-23T07:29:41.779Z",
+      "updatedAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "mem-7",
+      "memberCode": "A3F-1007",
+      "fullName": "Aravind Reddy",
+      "photoUrl": "",
+      "phone": "9611778899",
+      "email": "aravind.r@example.com",
+      "dateOfBirth": "1990-09-30",
+      "age": 36,
+      "gender": "Male",
+      "heightCm": 183,
+      "weightKg": 84.3,
+      "occupation": "Software Manager",
+      "address": "CV Raman Nagar, Bengaluru",
+      "emergencyContact": "9611770011 (Spouse)",
+      "fitnessGoal": "Fat Loss & Muscle Gain",
+      "medicalNotes": "None",
+      "planId": "plan-half-yearly",
+      "registrationDate": "2026-12-23",
+      "startDate": "2026-12-23",
+      "expiryDate": "2027-06-21",
+      "totalFee": 13500,
+      "assignedTrainerId": "tr-coach-1",
+      "paused": false,
+      "cancelled": false,
+      "notes": "Joined via morning walk-in trial.",
+      "createdAt": "2026-12-23T07:29:41.779Z",
+      "updatedAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "mem-8",
+      "memberCode": "A3F-1008",
+      "fullName": "Riya Chatterjee",
+      "photoUrl": "",
+      "phone": "9886889900",
+      "email": "riya.c@example.com",
+      "dateOfBirth": "1995-05-22",
+      "age": 31,
+      "gender": "Female",
+      "heightCm": 166,
+      "weightKg": 57,
+      "occupation": "Dentist",
+      "address": "Jeevan Bima Nagar, Bengaluru",
+      "emergencyContact": "9886880011 (Spouse)",
+      "fitnessGoal": "Strength & Posture",
+      "medicalNotes": "None",
+      "planId": "plan-quarterly",
+      "registrationDate": "2026-11-13",
+      "startDate": "2026-11-13",
+      "expiryDate": "2027-02-11",
+      "totalFee": 7500,
+      "assignedTrainerId": "tr-coach-2",
+      "paused": false,
+      "cancelled": false,
+      "notes": "Trains mornings Tue/Thu/Sat/Sun.",
+      "createdAt": "2026-12-23T07:29:41.779Z",
+      "updatedAt": "2026-12-23T07:29:41.779Z"
+    }
+  ],
+  "subscriptionHistory": [
+    {
+      "id": "sub-mem-1",
+      "memberId": "mem-1",
+      "planId": "plan-annual",
+      "planName": "Annual Founders",
+      "action": "Registered",
+      "startDate": "2026-08-25",
+      "expiryDate": "2027-08-25",
+      "totalFee": 24000,
+      "notes": "Initial membership registration",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "sub-mem-2",
+      "memberId": "mem-2",
+      "planId": "plan-quarterly",
+      "planName": "Quarterly Strength",
+      "action": "Registered",
+      "startDate": "2026-09-27",
+      "expiryDate": "2026-12-26",
+      "totalFee": 7500,
+      "notes": "Initial membership registration",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "sub-mem-3",
+      "memberId": "mem-3",
+      "planId": "plan-quarterly",
+      "planName": "Quarterly Strength",
+      "action": "Registered",
+      "startDate": "2026-12-08",
+      "expiryDate": "2027-03-08",
+      "totalFee": 5000,
+      "notes": "Initial membership registration",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "sub-mem-4",
+      "memberId": "mem-4",
+      "planId": "plan-monthly",
+      "planName": "Monthly Access",
+      "action": "Registered",
+      "startDate": "2026-11-23",
+      "expiryDate": "2026-12-23",
+      "totalFee": 3000,
+      "notes": "Initial membership registration",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "sub-mem-5",
+      "memberId": "mem-5",
+      "planId": "plan-monthly",
+      "planName": "Monthly Access",
+      "action": "Registered",
+      "startDate": "2026-11-16",
+      "expiryDate": "2026-12-16",
+      "totalFee": 3000,
+      "notes": "Initial membership registration",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "sub-mem-6",
+      "memberId": "mem-6",
+      "planId": "plan-half-yearly",
+      "planName": "6-Month Commit",
+      "action": "Registered",
+      "startDate": "2026-06-27",
+      "expiryDate": "2026-12-24",
+      "totalFee": 13500,
+      "notes": "Initial membership registration",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "sub-mem-7",
+      "memberId": "mem-7",
+      "planId": "plan-half-yearly",
+      "planName": "6-Month Commit",
+      "action": "Registered",
+      "startDate": "2026-12-23",
+      "expiryDate": "2027-06-21",
+      "totalFee": 13500,
+      "notes": "Initial membership registration",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "sub-mem-8",
+      "memberId": "mem-8",
+      "planId": "plan-quarterly",
+      "planName": "Quarterly Strength",
+      "action": "Registered",
+      "startDate": "2026-11-13",
+      "expiryDate": "2027-02-11",
+      "totalFee": 7500,
+      "notes": "Initial membership registration",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-1",
+      "receiptNumber": "A3F-RCP-2026-1001",
+      "memberId": "mem-1",
+      "memberName": "Siddharth Verma",
+      "amount": 24000,
+      "paymentDate": "2026-08-25",
+      "paymentMethod": "Bank Transfer",
+      "transactionId": "NEFT88421034",
+      "status": "Completed",
+      "notes": "Annual Founders plan paid in full",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "pay-2",
+      "receiptNumber": "A3F-RCP-2026-1002",
+      "memberId": "mem-2",
+      "memberName": "Ananya Iyer",
+      "amount": 7500,
+      "paymentDate": "2026-09-27",
+      "paymentMethod": "UPI",
+      "transactionId": "UPI431098212",
+      "status": "Completed",
+      "notes": "Quarterly Strength paid via UPI",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "pay-3",
+      "receiptNumber": "A3F-RCP-2026-1003",
+      "memberId": "mem-3",
+      "memberName": "Karan Malhotra",
+      "amount": 2000,
+      "paymentDate": "2026-12-08",
+      "paymentMethod": "Cash",
+      "transactionId": "CASH-1003",
+      "status": "Partially Paid",
+      "notes": "Partial payment received. Balance ₹3,000 pending.",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "pay-4",
+      "receiptNumber": "A3F-RCP-2026-1004",
+      "memberId": "mem-4",
+      "memberName": "Priya Nair",
+      "amount": 3000,
+      "paymentDate": "2026-11-23",
+      "paymentMethod": "UPI",
+      "transactionId": "UPI782319004",
+      "status": "Completed",
+      "notes": "Monthly Access",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "pay-5",
+      "receiptNumber": "A3F-RCP-2026-1005",
+      "memberId": "mem-5",
+      "memberName": "Devansh Sharma",
+      "amount": 3000,
+      "paymentDate": "2026-11-16",
+      "paymentMethod": "Card",
+      "transactionId": "POS66231901",
+      "status": "Completed",
+      "notes": "Monthly Access",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "pay-6",
+      "receiptNumber": "A3F-RCP-2026-1006",
+      "memberId": "mem-6",
+      "memberName": "Neha Kulkarni",
+      "amount": 13500,
+      "paymentDate": "2026-06-27",
+      "paymentMethod": "Card",
+      "transactionId": "POS11223344",
+      "status": "Completed",
+      "notes": "6-Month Commit",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "pay-7",
+      "receiptNumber": "A3F-RCP-2026-1007",
+      "memberId": "mem-7",
+      "memberName": "Aravind Reddy",
+      "amount": 8500,
+      "paymentDate": "2026-12-23",
+      "paymentMethod": "UPI",
+      "transactionId": "UPI992014412",
+      "status": "Partially Paid",
+      "notes": "Booking payment for 6-Month Commit; ₹5,000 remaining.",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "pay-8",
+      "receiptNumber": "A3F-RCP-2026-1008",
+      "memberId": "mem-8",
+      "memberName": "Riya Chatterjee",
+      "amount": 7500,
+      "paymentDate": "2026-11-13",
+      "paymentMethod": "UPI",
+      "transactionId": "UPI554422901",
+      "status": "Completed",
+      "notes": "Quarterly Strength",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "pay-9",
+      "receiptNumber": "A3F-RCP-2026-1009",
+      "memberId": "mem-1",
+      "memberName": "Siddharth Verma",
+      "amount": 6000,
+      "paymentDate": "2026-12-22",
+      "paymentMethod": "UPI",
+      "transactionId": "UPI812399001",
+      "status": "Completed",
+      "isAdvance": true,
+      "notes": "Advance personal training block (8 sessions)",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "pay-10",
+      "receiptNumber": "A3F-RCP-2026-1010",
+      "memberId": "mem-2",
+      "memberName": "Ananya Iyer",
+      "amount": 4500,
+      "paymentDate": "2026-12-19",
+      "paymentMethod": "Bank Transfer",
+      "transactionId": "IMPS33229110",
+      "status": "Completed",
+      "notes": "Mobility coaching add-on",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    }
+  ],
+  "expenses": [
+    {
+      "id": "exp-1",
+      "title": "Facility Lease — Current Month",
+      "category": "Rent",
+      "amount": 18000,
+      "date": "2026-12-01",
+      "paymentMethod": "Bank Transfer",
+      "description": "Monthly club floor rent contribution (Meridian Arcade)",
+      "receiptUrl": "",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "exp-2",
+      "title": "BESCOM Electricity Bill",
+      "category": "Electricity",
+      "amount": 6400,
+      "date": "2026-12-18",
+      "paymentMethod": "UPI",
+      "description": "HVAC and lighting consumption",
+      "receiptUrl": "",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "exp-3",
+      "title": "Housekeeping & Disinfectant Supplies",
+      "category": "Cleaning",
+      "amount": 2100,
+      "date": "2026-12-21",
+      "paymentMethod": "Cash",
+      "description": "Sanitizers, microfiber towels, rubber floor cleaner",
+      "receiptUrl": "",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "exp-4",
+      "title": "Cable Pulley Maintenance",
+      "category": "Maintenance",
+      "amount": 3200,
+      "date": "2026-11-17",
+      "paymentMethod": "UPI",
+      "description": "Replaced steel cable & bearing on lat pulldown stack",
+      "receiptUrl": "",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "exp-5",
+      "title": "Local Signage & Flyers",
+      "category": "Marketing",
+      "amount": 2800,
+      "date": "2026-10-19",
+      "paymentMethod": "Card",
+      "description": "Indiranagar launch print campaign",
+      "receiptUrl": "",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    }
+  ],
+  "attendance": [
+    {
+      "id": "att-1",
+      "memberId": "mem-1",
+      "memberCode": "A3F-1001",
+      "memberName": "Siddharth Verma",
+      "date": "2026-12-23",
+      "checkInTime": "06:34",
+      "status": "Present",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "att-2",
+      "memberId": "mem-2",
+      "memberCode": "A3F-1002",
+      "memberName": "Ananya Iyer",
+      "date": "2026-12-23",
+      "checkInTime": "07:12",
+      "status": "Present",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "att-3",
+      "memberId": "mem-3",
+      "memberCode": "A3F-1003",
+      "memberName": "Karan Malhotra",
+      "date": "2026-12-23",
+      "checkInTime": "07:45",
+      "status": "Present",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "att-4",
+      "memberId": "mem-7",
+      "memberCode": "A3F-1007",
+      "memberName": "Aravind Reddy",
+      "date": "2026-12-23",
+      "checkInTime": "08:20",
+      "status": "Present",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "att-5",
+      "memberId": "mem-8",
+      "memberCode": "A3F-1008",
+      "memberName": "Riya Chatterjee",
+      "date": "2026-12-23",
+      "checkInTime": "09:05",
+      "status": "Present",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "att-6",
+      "memberId": "mem-1",
+      "memberCode": "A3F-1001",
+      "memberName": "Siddharth Verma",
+      "date": "2026-12-22",
+      "checkInTime": "06:38",
+      "status": "Present",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "att-7",
+      "memberId": "mem-2",
+      "memberCode": "A3F-1002",
+      "memberName": "Ananya Iyer",
+      "date": "2026-12-22",
+      "checkInTime": "19:02",
+      "status": "Present",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "att-8",
+      "memberId": "mem-6",
+      "memberCode": "A3F-1006",
+      "memberName": "Neha Kulkarni",
+      "date": "2026-12-21",
+      "checkInTime": "16:15",
+      "status": "Present",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "att-9",
+      "memberId": "mem-4",
+      "memberCode": "A3F-1004",
+      "memberName": "Priya Nair",
+      "date": "2026-12-19",
+      "checkInTime": "18:30",
+      "status": "Absent",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    }
+  ],
+  "weightRecords": [
+    {
+      "id": "wt-1",
+      "memberId": "mem-1",
+      "date": "2026-08-25",
+      "weightKg": 82.8,
+      "notes": "Baseline intake",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "wt-2",
+      "memberId": "mem-1",
+      "date": "2026-09-24",
+      "weightKg": 81.9,
+      "notes": "Month 1 check-in",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "wt-3",
+      "memberId": "mem-1",
+      "date": "2026-10-24",
+      "weightKg": 80.7,
+      "notes": "Strength trending up",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "wt-4",
+      "memberId": "mem-1",
+      "date": "2026-11-23",
+      "weightKg": 79.9,
+      "notes": "Consistent protein adherence",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "wt-5",
+      "memberId": "mem-1",
+      "date": "2026-12-23",
+      "weightKg": 79.4,
+      "notes": "Latest weigh-in",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "wt-6",
+      "memberId": "mem-3",
+      "date": "2026-12-08",
+      "weightKg": 90.2,
+      "notes": "Starting weight",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "wt-7",
+      "memberId": "mem-3",
+      "date": "2026-12-23",
+      "weightKg": 88,
+      "notes": "Down 2.2 kg in 2 weeks",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    }
+  ],
+  "communications": [
+    {
+      "id": "com-1",
+      "memberId": "mem-3",
+      "note": "Spoke on phone regarding ₹3,000 pending balance; confirmed UPI settlement this Friday.",
+      "outcome": "Discussed pending payment",
+      "date": "2026-12-21",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "com-2",
+      "memberId": "mem-2",
+      "note": "Reminded about Quarterly expiry in 3 days; interested in 6-Month Commit upgrade.",
+      "outcome": "Called about renewal",
+      "date": "2026-12-22",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "notif-1",
+      "type": "registration",
+      "title": "New member registered",
+      "message": "Aravind Reddy (A3F-1007) joined on 6-Month Commit.",
+      "memberId": "mem-7",
+      "read": false,
+      "dismissed": false,
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "notif-2",
+      "type": "partial_payment",
+      "title": "Partial payment balance pending",
+      "message": "Karan Malhotra (A3F-1003) has ₹3,000 remaining on ₹5,000 total fee.",
+      "memberId": "mem-3",
+      "read": false,
+      "dismissed": false,
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "notif-3",
+      "type": "expiring",
+      "title": "Membership expiring today",
+      "message": "Priya Nair (A3F-1004) Monthly Access expires today.",
+      "memberId": "mem-4",
+      "read": false,
+      "dismissed": false,
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "notif-4",
+      "type": "enquiry",
+      "title": "Website membership enquiry",
+      "message": "Raghavendra Joshi requested details for Quarterly Strength.",
+      "enquiryId": "enq-1",
+      "read": false,
+      "dismissed": false,
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "notif-5",
+      "type": "expired",
+      "title": "Expired membership follow-up",
+      "message": "Devansh Sharma (A3F-1005) expired 7 days ago.",
+      "memberId": "mem-5",
+      "read": true,
+      "dismissed": false,
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    }
+  ],
+  "activityLogs": [
+    {
+      "id": "act-1",
+      "actorName": "Agency Admin",
+      "actorRole": "agency_admin",
+      "action": "Registered member",
+      "entityType": "member",
+      "entityId": "mem-7",
+      "memberId": "mem-7",
+      "details": "Added Aravind Reddy (A3F-1007) on 6-Month Commit",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "act-2",
+      "actorName": "Agency Admin",
+      "actorRole": "agency_admin",
+      "action": "Recorded payment",
+      "entityType": "payment",
+      "entityId": "pay-7",
+      "memberId": "mem-7",
+      "details": "Received ₹8,500 via UPI (balance ₹5,000 remaining)",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    }
+  ],
+  "enquiries": [
+    {
+      "id": "enq-1",
+      "fullName": "Raghavendra Joshi",
+      "phone": "9916011229",
+      "age": 27,
+      "gender": "Male",
+      "heightCm": 176,
+      "weightKg": 82,
+      "fitnessGoal": "Fat Loss & Strength",
+      "occupation": "Data Engineer",
+      "preferredPlanId": "plan-quarterly",
+      "address": "BTM 2nd Stage, Bengaluru",
+      "additionalInfo": "Interested in morning 6 AM batch and initial form review.",
+      "status": "New",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    },
+    {
+      "id": "enq-2",
+      "fullName": "Shruti Rao",
+      "phone": "9739099881",
+      "age": 25,
+      "gender": "Female",
+      "heightCm": 160,
+      "weightKg": 55,
+      "fitnessGoal": "Strength Building",
+      "occupation": "Graphic Designer",
+      "preferredPlanId": "plan-monthly",
+      "address": "Indiranagar 2nd Stage, Bengaluru",
+      "additionalInfo": "Looking for beginner-friendly coaching with female trainer.",
+      "status": "New",
+      "createdAt": "2026-12-23T07:29:41.779Z"
+    }
+  ],
+  "website": {
+    "heroHeading": "Built For Serious Strength",
+    "tagline": "Precision training, calibrated iron, and disciplined coaching in one dark architectural club.",
+    "heroSubheading": "A3FITNESS brings Olympic power racks, conditioning turf, and dedicated one-on-one strength coaching under one roof. No distractions, no gimmicks — measurable progress every week.",
+    "heroImageUrl": "/src/assets/images/hero_gym_interior_1798010473609.jpg",
+    "aboutHeading": "A Training Room Designed Around Consistency",
+    "aboutBody": "Founded to serve lifters, athletes, and working professionals tired of overcrowded commercial floors, A3FITNESS pairs competition-grade strength equipment with attentive human coaching. Every membership includes baseline movement assessment, structured program check-ins, and access to our conditioning turf during full operating hours.",
+    "features": [
+      {
+        "title": "Calibrated Strength Floor",
+        "description": "Six matte-black power racks, competition benches, calibrated bumper plates, and dumbbells up to 50 kg."
+      },
+      {
+        "title": "Conditioning & Turf Lane",
+        "description": "Curved non-motorized treadmills, Concept rowers, prowler sled track, and kettlebell bays."
+      },
+      {
+        "title": "Structured Coaching Support",
+        "description": "Small-group supervision and dedicated personal training plans tailored to fat loss, hypertrophy, or strength."
+      },
+      {
+        "title": "Body Composition Tracking",
+        "description": "Periodic weigh-ins and strength benchmarks recorded inside your member profile to keep every block accountable."
+      }
+    ],
+    "interiorGallery": [
+      {
+        "id": "gal-int-1",
+        "title": "Main Strength Bay",
+        "caption": "Six power racks with full deadlift platforms and linear architectural lighting.",
+        "imageUrl": "/src/assets/images/hero_gym_interior_1798010473609.jpg",
+        "category": "interior"
+      },
+      {
+        "id": "gal-int-2",
+        "title": "Conditioning Floor",
+        "caption": "Curved treadmills, rowers, and weighted sled track open to every member.",
+        "imageUrl": "/src/assets/images/equipment_cardio_zone_1798010474916.jpg",
+        "category": "interior"
+      }
+    ],
+    "equipmentGallery": [
+      {
+        "id": "gal-eq-1",
+        "title": "Free Weight & Dumbbell Wall",
+        "caption": "Knurled steel urethane dumbbells and calibrated Olympic plates.",
+        "imageUrl": "/src/assets/images/equipment_strength_zone_1798010471469.jpg",
+        "category": "equipment"
+      },
+      {
+        "id": "gal-eq-2",
+        "title": "Cardio & Sled Turf",
+        "caption": "Low-impact conditioning machines paired with a full sprint and push lane.",
+        "imageUrl": "/src/assets/images/equipment_cardio_zone_1798010474916.jpg",
+        "category": "equipment"
+      },
+      {
+        "id": "gal-eq-3",
+        "title": "Deadlift & Power Zone",
+        "caption": "Shock-absorbing lifting platforms engineered for heavy compound pulls.",
+        "imageUrl": "/src/assets/images/transformation_studio_space_1798010476375.jpg",
+        "category": "equipment"
+      }
+    ],
+    "transformations": [
+      {
+        "id": "tr-1",
+        "memberName": "Rohan Deshmukh",
+        "program": "16-Week Strength & Cut",
+        "timeframe": "16 Weeks",
+        "resultSummary": "Reduced body weight from 86 kg to 75.5 kg while adding 30 kg to his back squat.",
+        "imageUrl": "/src/assets/images/transformation_studio_space_1798010476375.jpg"
+      },
+      {
+        "id": "tr-2",
+        "memberName": "Meera Nair",
+        "program": "Mobility & Lean Strength",
+        "timeframe": "12 Weeks",
+        "resultSummary": "Built full overhead mobility, trained 4 days weekly, and dropped 6.2 kg sustainably.",
+        "imageUrl": "/src/assets/images/trainer_mobility_coach_1798010475076.jpg"
+      },
+      {
+        "id": "tr-3",
+        "memberName": "Vikramaditya Rao",
+        "program": "Powerbuilding Foundation",
+        "timeframe": "20 Weeks",
+        "resultSummary": "Improved deadlift from 110 kg to 165 kg with disciplined progressive overload.",
+        "imageUrl": "/src/assets/images/equipment_strength_zone_1798010471469.jpg"
+      }
+    ],
+    "contactPhone": "+91 98204 51120",
+    "contactEmail": "hello@a3fitness.in",
+    "address": "Level 2, Meridian Arcade, 100 Feet Road, Indiranagar",
+    "city": "Bengaluru, Karnataka 560038",
+    "openingHours": "Mon–Sat: 5:30 AM – 10:30 PM  ·  Sun: 7:00 AM – 2:00 PM",
+    "mapEmbedQuery": "100 Feet Road Indiranagar Bengaluru",
+    "mapLatitude": "12.9784",
+    "mapLongitude": "77.6408",
+    "socialLinks": {
+      "instagram": "https://instagram.com/a3fitnessclub",
+      "youtube": "https://youtube.com/@a3fitnessclub",
+      "facebook": "https://facebook.com/a3fitnessclub"
+    },
+    "footerText": "A3FITNESS Strength Club — Built for consistent training and measurable results.",
+    "sectionVisibility": {
+      "features": true,
+      "transformations": true,
+      "equipment": true,
+      "trainers": true,
+      "about": true,
+      "memberships": true,
+      "location": true
+    },
+    "publishedAt": "2026-12-23T07:29:41.747Z"
+  },
+  "counters": {
+    "memberSeq": 1008,
+    "receiptSeq": 1010
+  }
+}

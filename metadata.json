@@ -1,0 +1,6 @@
+{
+  "name": "A3FITNESS",
+  "description": "A3FITNESS premium gym website, Agency Admin control centre, and read-only Owner Dashboard with member, subscription, payment, attendance, trainer, expense, and website management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
